@@ -1,0 +1,4 @@
+docs/results_summary.md
+docs/response_to_evaluator.md
+docs/slides_outline.md
+orchestrator/steps/08.sh

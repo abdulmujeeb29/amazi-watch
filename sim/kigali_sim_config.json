@@ -1,0 +1,76 @@
+{
+  "_readme": "Config for sim/run_kigali_sim.py. Keys marked [observed] come from WASAC/JICA aggregates (Section 1). Everything else is [assumed] (our engineering choice).",
+  "network_id": "kigali_ntora_remera_v1",
+  "source": "simulated_kigali_wntr",
+  "master_seed": 20260,
+  "step_seconds": 900,
+  "chunk_days": 7,
+  "warmup_days": 2,
+  "tank_diameter_factor": 4.0,
+  "_tank_note": "[assumed] tank footprint x4**2 = 16x volume, so a switched-off zone does not fill its tank to the top within a few days (the full-tank case makes WNTR very slow).",
+
+  "datasets": {
+    "A": {
+      "purpose": "train / validation / test (steady supply and rationing)",
+      "start_date": "2027-01-04",
+      "wasac_weeks": [0, 1, 2],
+      "splits": [["train", 120], ["val", 30], ["test", 200]],
+      "supply_modes": ["rationing", "steady"],
+      "unseen_nodes_allowed_in": ["test"],
+      "seed_offset": 1
+    },
+    "B": {
+      "purpose": "TEST ONLY: a different WASAC rationing week (never used for training or tuning)",
+      "start_date": "2027-09-06",
+      "wasac_weeks": [3],
+      "splits": [["test", 120]],
+      "supply_modes": ["rationing", "steady"],
+      "unseen_nodes_allowed_in": ["test"],
+      "seed_offset": 2
+    }
+  },
+
+  "rationing": {
+    "_note": "[assumed] 'listed in the WASAC schedule on a date = zone is supplied that whole day'; switch-over at 00:00 (WASAC gives days only).",
+    "switch_hour": 0,
+    "zone_area": {"Nyarutarama": "Nyarutarama", "Gacuriro": "Rukurazo"},
+    "_zone_area_note": "[assumed] one representative WASAC area per zone (the area_to_zone sim_zone_hint). Zones with no mapped area borrow a schedule from a randomly chosen area whose hint is 'none' (seeded).",
+    "borrow_zones": ["Gisozi", "Kagugu/Fawe"]
+  },
+
+  "bursts": {
+    "events_per_day": 0.8,
+    "zone_leak_counts": {"Gacuriro": 57, "Nyarutarama": 37},
+    "_zone_leak_counts_note": "[observed] Section 1 leak counts per sim_zone_hint (assumed mapping). Gisozi and Kagugu/Fawe have no WASAC count, so they get the mean of the two [assumed].",
+    "duration_h": {"median": 6.16, "p25": 1.63, "p75": 51.04, "min": 0.5, "max": 36.0,
+                   "_note": "[observed] report-to-repair lognormal (Section 1); [assumed] truncated to min..max so every run finishes"},
+    "share_large": 0.30,
+    "small_area_cm2": [0.05, 1.0],
+    "large_area_cm2": [3.0, 12.0],
+    "discharge_coeff": 0.75,
+    "small_pipe_dn_counts": {"50": 2, "63": 12, "75": 1, "90": 14},
+    "large_pipe_dn_counts": {"110": 1, "140": 1, "250": 1},
+    "_pipe_note": "[observed] recorded WASAC diameters (counts). Hole areas and the small/large split are [assumed]. Only used as a label on the event.",
+    "share_overlap_switch": 0.25,
+    "switch_overlap_before_h": [0.5, 10.0],
+    "switch_overlap_after_h": [0.5, 12.0],
+    "heldout_node_share": 0.2,
+    "heldout_min_per_zone": 2,
+    "unseen_share_in_test": 0.3
+  },
+
+  "background_leakage": {
+    "leak_L_per_day_per_connection": 260,
+    "use_L_per_day_per_connection": 490,
+    "_note": "[observed] JICA 2021 (Table 2-1.2). Modelled as a flat demand per connection [assumed form]; WNTR pressure-dependent demand shuts it off with the zone."
+  },
+
+  "sensors": {
+    "_note": "[assumed] noise levels, typical of electromagnetic flow meters and pressure transmitters.",
+    "flow_rel_sigma": 0.02,
+    "flow_abs_sigma_m3h": 0.5,
+    "pressure_sigma_m": 0.3,
+    "pressure_bias_sigma_m": 0.2,
+    "dropout_prob": 0.003
+  }
+}

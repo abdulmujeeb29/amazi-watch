@@ -1,0 +1,37 @@
+model,condition,situation,n_hours,alarm_share,right_zone_share
+Fixed threshold,A_rationing,burst zone just switched on (first 3 h),58,0.46551724137931033,0.08620689655172414
+Fixed threshold,A_rationing,burst zone off (invisible),698,0.44412607449856734,0.07449856733524356
+Fixed threshold,A_rationing,"burst zone on, another zone off",569,0.43936731107205623,0.18980667838312829
+Fixed threshold,A_rationing,no burst (false-alarm rate),3475,0.4218705035971223,
+Fixed threshold,B_rationing,burst zone just switched on (first 3 h),28,0.17857142857142858,0.0
+Fixed threshold,B_rationing,burst zone off (invisible),359,0.35376044568245124,0.07520891364902507
+Fixed threshold,B_rationing,"burst zone on, all zones on",252,0.4642857142857143,0.13095238095238096
+Fixed threshold,B_rationing,"burst zone on, another zone off",45,0.5111111111111111,0.28888888888888886
+Fixed threshold,B_rationing,no burst (false-alarm rate),2196,0.3870673952641166,
+Logistic regression,A_rationing,burst zone just switched on (first 3 h),58,0.896551724137931,0.7241379310344828
+Logistic regression,A_rationing,burst zone off (invisible),698,0.2163323782234957,0.0014326647564469914
+Logistic regression,A_rationing,"burst zone on, another zone off",569,0.7996485061511424,0.718804920913884
+Logistic regression,A_rationing,no burst (false-alarm rate),3475,0.22388489208633094,
+Logistic regression,B_rationing,burst zone just switched on (first 3 h),28,1.0,0.42857142857142855
+Logistic regression,B_rationing,burst zone off (invisible),359,0.3286908077994429,0.07799442896935933
+Logistic regression,B_rationing,"burst zone on, all zones on",252,0.9523809523809523,0.4087301587301587
+Logistic regression,B_rationing,"burst zone on, another zone off",45,0.9111111111111111,0.9111111111111111
+Logistic regression,B_rationing,no burst (false-alarm rate),2196,0.5127504553734062,
+Decision tree,A_rationing,burst zone just switched on (first 3 h),58,0.7758620689655172,0.7241379310344828
+Decision tree,A_rationing,burst zone off (invisible),698,0.14756446991404013,0.0
+Decision tree,A_rationing,"burst zone on, another zone off",569,0.7697715289982425,0.7100175746924429
+Decision tree,A_rationing,no burst (false-alarm rate),3475,0.10474820143884891,
+Decision tree,B_rationing,burst zone just switched on (first 3 h),28,0.8928571428571429,0.75
+Decision tree,B_rationing,burst zone off (invisible),359,0.09192200557103064,0.0
+Decision tree,B_rationing,"burst zone on, all zones on",252,0.7142857142857143,0.5158730158730159
+Decision tree,B_rationing,"burst zone on, another zone off",45,0.8444444444444444,0.8444444444444444
+Decision tree,B_rationing,no burst (false-alarm rate),2196,0.13296903460837886,
+Random Forest,A_rationing,burst zone just switched on (first 3 h),58,0.8275862068965517,0.7758620689655172
+Random Forest,A_rationing,burst zone off (invisible),698,0.034383954154727794,0.0
+Random Forest,A_rationing,"burst zone on, another zone off",569,0.671353251318102,0.632688927943761
+Random Forest,A_rationing,no burst (false-alarm rate),3475,0.033093525179856115,
+Random Forest,B_rationing,burst zone just switched on (first 3 h),28,0.8928571428571429,0.7857142857142857
+Random Forest,B_rationing,burst zone off (invisible),359,0.019498607242339833,0.0
+Random Forest,B_rationing,"burst zone on, all zones on",252,0.6428571428571429,0.5674603174603174
+Random Forest,B_rationing,"burst zone on, another zone off",45,0.6222222222222222,0.6222222222222222
+Random Forest,B_rationing,no burst (false-alarm rate),2196,0.025956284153005466,

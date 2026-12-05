@@ -1,0 +1,49 @@
+model,condition,location,n_events,event_recall,median_hours_to_detect,zone_correct_at_first_alarm
+Fixed threshold,A_steady,seen in training,112,0.8482142857142857,0.8666666666666667,0.45263157894736844
+Fixed threshold,A_steady,unseen location,43,0.8837209302325582,0.8583333333333334,0.5
+Fixed threshold,A_rationing,seen in training,112,0.9107142857142857,1.2166666666666668,0.3137254901960784
+Fixed threshold,A_rationing,unseen location,43,0.9534883720930233,0.9166666666666666,0.2926829268292683
+Fixed threshold,B_steady,seen in training,66,0.8787878787878788,0.7833333333333334,0.5172413793103449
+Fixed threshold,B_steady,unseen location,34,0.9117647058823529,0.9833333333333333,0.3225806451612903
+Fixed threshold,B_rationing,seen in training,66,0.8939393939393939,0.9833333333333333,0.3898305084745763
+Fixed threshold,B_rationing,unseen location,34,0.9411764705882353,1.0583333333333333,0.375
+Fixed threshold,A_rationing_visible,seen in training,66,0.8333333333333334,1.3833333333333333,0.34545454545454546
+Fixed threshold,A_rationing_visible,unseen location,32,0.96875,1.35,0.2903225806451613
+Fixed threshold,B_rationing_visible,seen in training,45,0.7777777777777778,0.9833333333333333,0.4857142857142857
+Fixed threshold,B_rationing_visible,unseen location,24,0.875,1.25,0.38095238095238093
+Logistic regression,A_steady,seen in training,112,0.9642857142857143,0.7166666666666667,0.6666666666666666
+Logistic regression,A_steady,unseen location,43,1.0,0.65,0.6744186046511628
+Logistic regression,A_rationing,seen in training,112,0.8482142857142857,1.25,0.4421052631578947
+Logistic regression,A_rationing,unseen location,43,0.9069767441860465,0.9,0.46153846153846156
+Logistic regression,B_steady,seen in training,66,0.9393939393939394,0.9083333333333333,0.6935483870967742
+Logistic regression,B_steady,unseen location,34,0.9117647058823529,0.9666666666666667,0.6451612903225806
+Logistic regression,B_rationing,seen in training,66,0.8787878787878788,0.8916666666666666,0.43103448275862066
+Logistic regression,B_rationing,unseen location,34,0.8235294117647058,0.7333333333333334,0.35714285714285715
+Logistic regression,A_rationing_visible,seen in training,66,0.9545454545454546,0.9833333333333333,0.8095238095238095
+Logistic regression,A_rationing_visible,unseen location,32,0.96875,1.35,0.6774193548387096
+Logistic regression,B_rationing_visible,seen in training,45,0.9777777777777777,0.8916666666666666,0.5454545454545454
+Logistic regression,B_rationing_visible,unseen location,24,1.0,0.7333333333333334,0.4583333333333333
+Decision tree,A_steady,seen in training,112,0.9196428571428571,0.8166666666666667,0.7087378640776699
+Decision tree,A_steady,unseen location,43,0.9302325581395349,0.8666666666666667,0.775
+Decision tree,A_rationing,seen in training,112,0.7946428571428571,1.2,0.4606741573033708
+Decision tree,A_rationing,unseen location,43,0.813953488372093,0.9166666666666666,0.6
+Decision tree,B_steady,seen in training,66,0.9696969696969697,0.6666666666666666,0.734375
+Decision tree,B_steady,unseen location,34,0.9411764705882353,0.9833333333333333,0.625
+Decision tree,B_rationing,seen in training,66,0.803030303030303,0.9333333333333333,0.5849056603773585
+Decision tree,B_rationing,unseen location,34,0.7058823529411765,1.4333333333333333,0.5
+Decision tree,A_rationing_visible,seen in training,66,0.9242424242424242,0.9833333333333333,0.8032786885245902
+Decision tree,A_rationing_visible,unseen location,32,0.875,1.125,0.7857142857142857
+Decision tree,B_rationing_visible,seen in training,45,0.9555555555555556,0.9333333333333333,0.8837209302325582
+Decision tree,B_rationing_visible,unseen location,24,0.875,1.5166666666666666,0.6666666666666666
+Random Forest,A_steady,seen in training,112,0.8660714285714286,0.8666666666666667,0.8247422680412371
+Random Forest,A_steady,unseen location,43,0.9302325581395349,0.8833333333333333,0.7
+Random Forest,A_rationing,seen in training,112,0.5625,1.05,0.7301587301587301
+Random Forest,A_rationing,unseen location,43,0.6511627906976745,1.1333333333333333,0.7142857142857143
+Random Forest,B_steady,seen in training,66,0.9242424242424242,0.9,0.819672131147541
+Random Forest,B_steady,unseen location,34,0.8823529411764706,0.975,0.7
+Random Forest,B_rationing,seen in training,66,0.6666666666666666,1.2833333333333332,0.8409090909090909
+Random Forest,B_rationing,unseen location,34,0.5,1.35,0.7647058823529411
+Random Forest,A_rationing_visible,seen in training,66,0.8333333333333334,0.9833333333333333,0.8727272727272727
+Random Forest,A_rationing_visible,unseen location,32,0.78125,1.4833333333333334,0.8
+Random Forest,B_rationing_visible,seen in training,45,0.9111111111111111,1.25,0.9024390243902439
+Random Forest,B_rationing_visible,unseen location,24,0.6666666666666666,1.4333333333333333,0.875

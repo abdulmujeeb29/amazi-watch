@@ -1,0 +1,9 @@
+# Project Python packages (install with: .venv/bin/pip install -r requirements.txt)
+wntr
+six            # wntr 1.5 imports it but does not install it
+pandas
+numpy
+scikit-learn
+matplotlib
+openpyxl
+streamlit

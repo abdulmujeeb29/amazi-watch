@@ -1,0 +1,5 @@
+model,supply,Part 1 detection,Part 2 detection,Part 1 false alarms,Part 2 false alarms,Part 1 zone accuracy,Part 2 zone accuracy,Part 1 hours to detect,Part 2 hours to detect
+Fixed threshold,steady,55%,38%,17%,36.3%,47%,34%,3.1,0.9
+Fixed threshold,rationing,65%,44%,46%,42.2%,22%,28%,2.0,1.0
+Random Forest,steady,91%,74%,0.4%,4.9%,86%,91%,0.5,0.9
+Random Forest,rationing,85%,34%,2.0%,3.3%,86%,89%,0.7,1.0

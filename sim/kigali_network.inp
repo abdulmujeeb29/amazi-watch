@@ -1,0 +1,636 @@
+; Filename: AmaziWatch simplified Ntora-Remera network (today)
+; WNTR: 1.5.0
+; Created: 2026-12-04 23:23:14
+[TITLE]
+
+[JUNCTIONS]
+;ID                      Elevation       Demand Pattern                 
+ J_A0                            1564               0                            ;
+ J_B0                            1564               0                            ;
+ J_GisoziML                   1516.75               0                            ;
+ J_Fawe                          1480               0                            ;
+ J_Kagugu                        1496               0                            ;
+ J_Batsinda                      1493               0                            ;
+ J_Gacuriro                      1500               0                            ;
+ J_Nyarutarama                   1493               0                            ;
+ J_NorthRing                     1470    24.472564848 diurnal                    ;
+ J_Kacyiru                       1468    43.950728707 diurnal                    ;
+ J_Kininya4                      1468    12.136394404 diurnal                    ;
+ J_Kibagabaga                  1505.2    17.480403463 diurnal                    ;
+ J_RemeraGolf8                 1533.3      4.74468094 diurnal                    ;
+ T_Fawe_in                       1475               0                            ;
+ T_Kagugu_in                     1491               0                            ;
+ T_Batsinda_in                   1488               0                            ;
+ T_Gacuriro_in                   1495               0                            ;
+ T_Nyarutarama_in                1488               0                            ;
+ M1_out                        1555.5               0                            ;
+ K-Gi1_hi                      1550.5   0.32785182217 diurnal                    ;
+ K-Gi1_mid                       1531   0.32785182217 diurnal                    ;
+ K-Gi1_lo                      1511.5   0.32785182217 diurnal                    ;
+ M2_out                       1538.75               0                            ;
+ K-Gi2_hi                     1533.75    1.5910456076 diurnal                    ;
+ K-Gi2_mid                     1512.5    1.5910456076 diurnal                    ;
+ K-Gi2_lo                     1491.25    1.5910456076 diurnal                    ;
+ PBC_M3_out                   1481.25               0                            ;
+ M3_out                       1471.25               0                            ;
+ K-Gi3N_hi                    1466.25    1.6714014464 diurnal                    ;
+ K-Gi3N_mid                    1436.5    1.6714014464 diurnal                    ;
+ K-Gi3N_lo                    1406.75    1.6714014464 diurnal                    ;
+ PBC_M4_out                   1506.75               0                            ;
+ M4_out                       1496.75               0                            ;
+ K-Gi3S_hi                    1491.75    1.6714014464 diurnal                    ;
+ K-Gi3S_mid                    1470.5    1.6714014464 diurnal                    ;
+ K-Gi3S_lo                    1449.25    1.6714014464 diurnal                    ;
+ PBC_M5_out                    1465.5               0                            ;
+ M5_out                        1455.5               0                            ;
+ K-Gi4_hi                      1450.5    1.6714014464 diurnal                    ;
+ K-Gi4_mid                       1424    1.6714014464 diurnal                    ;
+ K-Gi4_lo                      1397.5    1.6714014464 diurnal                    ;
+ PRV_M6_out                    1492.5               0                            ;
+ M6_out                        1482.5               0                            ;
+ K-Gi5_hi                      1477.5    1.5910456076 diurnal                    ;
+ K-Gi5_mid                       1443    1.5910456076 diurnal                    ;
+ K-Gi5_lo                      1408.5    1.5910456076 diurnal                    ;
+ M7_out                        1465.5               0                            ;
+ K-F1_hi                       1460.5   0.62853511399 diurnal                    ;
+ K-F1_mid                        1448   0.62853511399 diurnal                    ;
+ K-F1_lo                       1435.5   0.62853511399 diurnal                    ;
+ M8_out                          1445               0                            ;
+ K-F2_hi                         1440    1.6922099223 diurnal                    ;
+ K-F2_mid                        1420    1.6922099223 diurnal                    ;
+ K-F2_lo                         1400    1.6922099223 diurnal                    ;
+ M9_out                        1480.5               0                            ;
+ K-K1_hi                       1475.5   0.62853511399 diurnal                    ;
+ K-K1_mid                        1465   0.62853511399 diurnal                    ;
+ K-K1_lo                       1454.5   0.62853511399 diurnal                    ;
+ K-K2W_hi                     1465.25   0.62853511399 diurnal                    ;
+ K-K2W_mid                     1444.5   0.62853511399 diurnal                    ;
+ K-K2W_lo                     1423.75   0.62853511399 diurnal                    ;
+ M10_out                      1462.75               0                            ;
+ K-KB_hi                      1457.75    2.6881963337 diurnal                    ;
+ K-KB_mid                      1432.5    2.6881963337 diurnal                    ;
+ K-KB_lo                      1407.25    2.6881963337 diurnal                    ;
+ M11_out                       1474.5               0                            ;
+ K-K2S_hi                      1469.5   0.62853511399 diurnal                    ;
+ K-K2S_mid                       1455   0.62853511399 diurnal                    ;
+ K-K2S_lo                      1440.5   0.62853511399 diurnal                    ;
+ PBC_M12_out                   1458.5               0                            ;
+ PBC_M12_in                      1486               0                            ;
+ M12_out                       1448.5               0                            ;
+ K-Ga3W_hi                     1430.5   0.62853511399 diurnal                    ;
+ K-Ga3W_mid                      1412   0.62853511399 diurnal                    ;
+ K-Ga3W_lo                     1393.5   0.62853511399 diurnal                    ;
+ K-Ga3N_hi                     1443.5   0.62853511399 diurnal                    ;
+ K-Ga3N_mid                      1425   0.62853511399 diurnal                    ;
+ K-Ga3N_lo                     1406.5   0.62853511399 diurnal                    ;
+ M13_out                      1465.75               0                            ;
+ K-Ga2N_hi                    1460.75    1.1603725181 diurnal                    ;
+ K-Ga2N_mid                    1440.5    1.1603725181 diurnal                    ;
+ K-Ga2N_lo                    1420.25    1.1603725181 diurnal                    ;
+ M14_out                       1470.5               0                            ;
+ K-Ga2W_hi                    1460.75    1.1603725181 diurnal                    ;
+ K-Ga2W_mid                    1440.5    1.1603725181 diurnal                    ;
+ K-Ga2W_lo                    1420.25    1.1603725181 diurnal                    ;
+ K-Ga2V_hi                     1465.5    1.1603725181 diurnal                    ;
+ K-Ga2V_mid                      1451    1.1603725181 diurnal                    ;
+ K-Ga2V_lo                     1436.5    1.1603725181 diurnal                    ;
+ PRV_K-Ga3S_out               1447.25               0                            ;
+ K-Ga3S_hi                    1432.25    1.1603725181 diurnal                    ;
+ K-Ga3S_mid                    1415.5    1.1603725181 diurnal                    ;
+ K-Ga3S_lo                    1398.75    1.1603725181 diurnal                    ;
+ M15_out                      1464.25               0                            ;
+ R-N1N_hi                     1459.25    1.1603725181 diurnal                    ;
+ R-N1N_mid                     1439.5    1.1603725181 diurnal                    ;
+ R-N1N_lo                     1419.75    1.1603725181 diurnal                    ;
+ PRV_M16_out                  1504.25               0                            ;
+ M16_out                      1494.25               0                            ;
+ K-Ga1N_hi                    1489.25    1.5906773269 diurnal                    ;
+ K-Ga1N_mid                    1482.5    1.5906773269 diurnal                    ;
+ K-Ga1N_lo                    1475.75    1.5906773269 diurnal                    ;
+ K-Ga1S_hi                     1479.5    1.5906773269 diurnal                    ;
+ K-Ga1S_mid                      1463    1.5906773269 diurnal                    ;
+ K-Ga1S_lo                     1446.5    1.5906773269 diurnal                    ;
+ PRV_M17_out                  1489.25               0                            ;
+ M17_out                      1479.25               0                            ;
+ R-N1_hi                      1474.25    2.4174427461 diurnal                    ;
+ R-N1_mid                      1465.5    2.4174427461 diurnal                    ;
+ R-N1_lo                      1456.75    2.4174427461 diurnal                    ;
+ M18_out                       1459.5               0                            ;
+ R-N2W_hi                      1454.5    1.4794749606 diurnal                    ;
+ R-N2W_mid                       1441    1.4794749606 diurnal                    ;
+ R-N2W_lo                      1427.5    1.4794749606 diurnal                    ;
+ R-N2E_hi                      1452.5    1.4794749606 diurnal                    ;
+ R-N2E_mid                       1437    1.4794749606 diurnal                    ;
+ R-N2E_lo                      1421.5    1.4794749606 diurnal                    ;
+
+[RESERVOIRS]
+;ID                                   Head                  Pattern
+ R_Ntora                         1568                            ;
+ R_NtoraET                       1592                            ;
+ R_Masoro                        1528                            ;
+
+[TANKS]
+;ID                              Elevation           Init Level            Min Level            Max Level             Diameter           Min Volume Volume Curve         Overflow            
+ T_Fawe                          1480             2.5               0               5    7.4378345733               0                                             ;
+ T_Kagugu                        1496             2.5               0               5    11.283791671               0                                             ;
+ T_Batsinda                      1493             2.5               0               5    15.957691216               0                                             ;
+ T_Gacuriro                      1500             2.5               0               5    13.772193494               0                                             ;
+ T_Nyarutarama                   1493             2.5               0               5    9.8353134138               0                                             ;
+
+[PIPES]
+;ID                   Node1                Node2                              Length             Diameter            Roughness           Minor Loss               Status
+ LineA_out            R_Ntora              J_A0                              50             400             110               0                 Open   ;
+ A1                   J_A0                 J_GisoziML                       700             400             110               0                 Open   ;
+ LineA_end            J_GisoziML           J_Kacyiru                       3400             400             110               0                 Open   ;
+ LineB_out            R_Ntora              J_B0                              50             500             110               0                 Open   ;
+ B1                   J_B0                 J_Fawe                          1800             500             110               0                 Open   ;
+ B2                   J_Fawe               J_Kagugu                         900             500             110               0                 Open   ;
+ B3                   J_Kagugu             J_Gacuriro                      2200             500             110               0                 Open   ;
+ B4                   J_Gacuriro           J_Nyarutarama                   2850             500             110               0                 Open   ;
+ B5                   J_Nyarutarama        J_RemeraGolf8                   2200             500             110               0                 Open   ;
+ Batsinda_main        J_Kagugu             J_Batsinda                      1700             200             110               0                 Open   ;
+ Kibagabaga           J_Gacuriro           J_Kininya4                      1700             300             110               0                 Open   ;
+ Kib2                 J_Kininya4           J_Kibagabaga                     900             200             110               0                 Open   ;
+ NR1                  R_Ntora              J_NorthRing                    12800             600             110               0                 Open   ;
+ NR2                  J_NorthRing          R_Masoro                        4950             500             110               0                 Open   ;
+ T_Fawe_inlet         T_Fawe_in            T_Fawe                            20             300             110               0                 Open   ;
+ T_Kagugu_inlet       T_Kagugu_in          T_Kagugu                          20             300             110               0                 Open   ;
+ T_Batsinda_inlet     T_Batsinda_in        T_Batsinda                        20             300             110               0                 Open   ;
+ T_Gacuriro_inlet     T_Gacuriro_in        T_Gacuriro                        20             300             110               0                 Open   ;
+ T_Nyarutarama_inlet  T_Nyarutarama_in     T_Nyarutarama                     20             300             110               0                 Open   ;
+ M1                   R_NtoraET            M1_out                            10             100             110               0                 Open   ;
+ K-Gi1_main           M1_out               K-Gi1_hi                         500             200             110               0                 Open   ;
+ K-Gi1_p1             K-Gi1_hi             K-Gi1_mid                       1000             160             110               0                 Open   ;
+ K-Gi1_p2             K-Gi1_mid            K-Gi1_lo                        1000             160             110               0                 Open   ;
+ M2                   J_A0                 M2_out                            10             250             110               0                 Open   ;
+ K-Gi2_main           M2_out               K-Gi2_hi                         500             200             110               0                 Open   ;
+ K-Gi2_p1             K-Gi2_hi             K-Gi2_mid                       1000             160             110               0                 Open   ;
+ K-Gi2_p2             K-Gi2_mid            K-Gi2_lo                        1000             160             110               0                 Open   ;
+ M3                   PBC_M3_out           M3_out                            10             200             110               0                 Open   ;
+ K-Gi3N_main          M3_out               K-Gi3N_hi                        500             200             110               0                 Open   ;
+ K-Gi3N_p1            K-Gi3N_hi            K-Gi3N_mid                      1000             160             110               0                 Open   ;
+ K-Gi3N_p2            K-Gi3N_mid           K-Gi3N_lo                       1000             160             110               0                 Open   ;
+ M4                   PBC_M4_out           M4_out                            10             300             110               0                 Open   ;
+ K-Gi3S_main          M4_out               K-Gi3S_hi                        500             200             110               0                 Open   ;
+ K-Gi3S_p1            K-Gi3S_hi            K-Gi3S_mid                      1000             160             110               0                 Open   ;
+ K-Gi3S_p2            K-Gi3S_mid           K-Gi3S_lo                       1000             160             110               0                 Open   ;
+ M5                   PBC_M5_out           M5_out                            10             300             110               0                 Open   ;
+ K-Gi4_main           M5_out               K-Gi4_hi                         500             200             110               0                 Open   ;
+ K-Gi4_p1             K-Gi4_hi             K-Gi4_mid                       1000             160             110               0                 Open   ;
+ K-Gi4_p2             K-Gi4_mid            K-Gi4_lo                        1000             160             110               0                 Open   ;
+ M6                   PRV_M6_out           M6_out                            10             100             110               0                 Open   ;
+ K-Gi5_main           M6_out               K-Gi5_hi                         500             200             110               0                 Open   ;
+ K-Gi5_p1             K-Gi5_hi             K-Gi5_mid                       1000             160             110               0                 Open   ;
+ K-Gi5_p2             K-Gi5_mid            K-Gi5_lo                        1000             160             110               0                 Open   ;
+ M7                   T_Kagugu             M7_out                            10             150             110               0                 Open   ;
+ K-F1_main            M7_out               K-F1_hi                          500             200             110               0                 Open   ;
+ K-F1_p1              K-F1_hi              K-F1_mid                        1000             160             110               0                 Open   ;
+ K-F1_p2              K-F1_mid             K-F1_lo                         1000             160             110               0                 Open   ;
+ M8                   T_Fawe               M8_out                            10             300             110               0                 Open   ;
+ K-F2_main            M8_out               K-F2_hi                          500             200             110               0                 Open   ;
+ K-F2_p1              K-F2_hi              K-F2_mid                        1000             160             110               0                 Open   ;
+ K-F2_p2              K-F2_mid             K-F2_lo                         1000             160             110               0                 Open   ;
+ M9                   T_Kagugu             M9_out                            10             250             110               0                 Open   ;
+ K-K1_main            M9_out               K-K1_hi                          500             200             110               0                 Open   ;
+ K-K1_p1              K-K1_hi              K-K1_mid                        1000             160             110               0                 Open   ;
+ K-K1_p2              K-K1_mid             K-K1_lo                         1000             160             110               0                 Open   ;
+ K-K2W_main           M9_out               K-K2W_hi                         500             200             110               0                 Open   ;
+ K-K2W_p1             K-K2W_hi             K-K2W_mid                       1000             160             110               0                 Open   ;
+ K-K2W_p2             K-K2W_mid            K-K2W_lo                        1000             160             110               0                 Open   ;
+ M10                  T_Batsinda           M10_out                           10             300             110               0                 Open   ;
+ K-KB_main            M10_out              K-KB_hi                          500             200             110               0                 Open   ;
+ K-KB_p1              K-KB_hi              K-KB_mid                        1000             160             110               0                 Open   ;
+ K-KB_p2              K-KB_mid             K-KB_lo                         1000             160             110               0                 Open   ;
+ M11                  T_Kagugu             M11_out                           10             300             110               0                 Open   ;
+ K-K2S_main           M11_out              K-K2S_hi                         500             200             110               0                 Open   ;
+ K-K2S_p1             K-K2S_hi             K-K2S_mid                       1000             160             110               0                 Open   ;
+ K-K2S_p2             K-K2S_mid            K-K2S_lo                        1000             160             110               0                 Open   ;
+ PBC_M12_pipe         T_Kagugu             PBC_M12_in                        10             300             110               0                 Open   ;
+ M12                  PBC_M12_out          M12_out                           10             300             110               0                 Open   ;
+ K-Ga3W_main          M12_out              K-Ga3W_hi                        500             200             110               0                 Open   ;
+ K-Ga3W_p1            K-Ga3W_hi            K-Ga3W_mid                      1000             160             110               0                 Open   ;
+ K-Ga3W_p2            K-Ga3W_mid           K-Ga3W_lo                       1000             160             110               0                 Open   ;
+ K-Ga3N_main          M12_out              K-Ga3N_hi                        500             200             110               0                 Open   ;
+ K-Ga3N_p1            K-Ga3N_hi            K-Ga3N_mid                      1000             160             110               0                 Open   ;
+ K-Ga3N_p2            K-Ga3N_mid           K-Ga3N_lo                       1000             160             110               0                 Open   ;
+ M13                  T_Gacuriro           M13_out                           10             300             110               0                 Open   ;
+ K-Ga2N_main          M13_out              K-Ga2N_hi                        500             200             110               0                 Open   ;
+ K-Ga2N_p1            K-Ga2N_hi            K-Ga2N_mid                      1000             160             110               0                 Open   ;
+ K-Ga2N_p2            K-Ga2N_mid           K-Ga2N_lo                       1000             160             110               0                 Open   ;
+ M14                  T_Gacuriro           M14_out                           10             300             110               0                 Open   ;
+ K-Ga2W_main          M14_out              K-Ga2W_hi                        500             200             110               0                 Open   ;
+ K-Ga2W_p1            K-Ga2W_hi            K-Ga2W_mid                      1000             160             110               0                 Open   ;
+ K-Ga2W_p2            K-Ga2W_mid           K-Ga2W_lo                       1000             160             110               0                 Open   ;
+ K-Ga2V_main          M14_out              K-Ga2V_hi                        500             200             110               0                 Open   ;
+ K-Ga2V_p1            K-Ga2V_hi            K-Ga2V_mid                      1000             160             110               0                 Open   ;
+ K-Ga2V_p2            K-Ga2V_mid           K-Ga2V_lo                       1000             160             110               0                 Open   ;
+ K-Ga3S_main          PRV_K-Ga3S_out       K-Ga3S_hi                        500             200             110               0                 Open   ;
+ K-Ga3S_p1            K-Ga3S_hi            K-Ga3S_mid                      1000             160             110               0                 Open   ;
+ K-Ga3S_p2            K-Ga3S_mid           K-Ga3S_lo                       1000             160             110               0                 Open   ;
+ M15                  T_Gacuriro           M15_out                           10             300             110               0                 Open   ;
+ R-N1N_main           M15_out              R-N1N_hi                         500             200             110               0                 Open   ;
+ R-N1N_p1             R-N1N_hi             R-N1N_mid                       1000             160             110               0                 Open   ;
+ R-N1N_p2             R-N1N_mid            R-N1N_lo                        1000             160             110               0                 Open   ;
+ M16                  PRV_M16_out          M16_out                           10             300             110               0                 Open   ;
+ K-Ga1N_main          M16_out              K-Ga1N_hi                        500             200             110               0                 Open   ;
+ K-Ga1N_p1            K-Ga1N_hi            K-Ga1N_mid                      1000             160             110               0                 Open   ;
+ K-Ga1N_p2            K-Ga1N_mid           K-Ga1N_lo                       1000             160             110               0                 Open   ;
+ K-Ga1S_main          M16_out              K-Ga1S_hi                        500             200             110               0                 Open   ;
+ K-Ga1S_p1            K-Ga1S_hi            K-Ga1S_mid                      1000             160             110               0                 Open   ;
+ K-Ga1S_p2            K-Ga1S_mid           K-Ga1S_lo                       1000             160             110               0                 Open   ;
+ M17                  PRV_M17_out          M17_out                           10             300             110               0                 Open   ;
+ R-N1_main            M17_out              R-N1_hi                          500             200             110               0                 Open   ;
+ R-N1_p1              R-N1_hi              R-N1_mid                        1000             160             110               0                 Open   ;
+ R-N1_p2              R-N1_mid             R-N1_lo                         1000             160             110               0                 Open   ;
+ M18                  T_Nyarutarama        M18_out                           10             300             110               0                 Open   ;
+ R-N2W_main           M18_out              R-N2W_hi                         500             200             110               0                 Open   ;
+ R-N2W_p1             R-N2W_hi             R-N2W_mid                       1000             160             110               0                 Open   ;
+ R-N2W_p2             R-N2W_mid            R-N2W_lo                        1000             160             110               0                 Open   ;
+ R-N2E_main           M18_out              R-N2E_hi                         500             200             110               0                 Open   ;
+ R-N2E_p1             R-N2E_hi             R-N2E_mid                       1000             160             110               0                 Open   ;
+ R-N2E_p2             R-N2E_mid            R-N2E_lo                        1000             160             110               0                 Open   ;
+
+[PUMPS]
+;ID                   Node1                Node2                Properties          
+
+[VALVES]
+;ID                   Node1                Node2                            Diameter Type              Setting           Minor Loss
+ FCV_Fawe             J_Fawe               T_Fawe_in                        300 FCV     7.5432834574               0   ;
+ FCV_Kagugu           J_Kagugu             T_Kagugu_in                      300 FCV     16.810745991               0   ;
+ FCV_Batsinda         J_Batsinda           T_Batsinda_in                    300 FCV     11.983044578               0   ;
+ FCV_Gacuriro         J_Gacuriro           T_Gacuriro_in                    300 FCV      25.86268614               0   ;
+ FCV_Nyarutarama      J_Nyarutarama        T_Nyarutarama_in                 300 FCV     13.189969931               0   ;
+ PBC_M3               J_A0                 PBC_M3_out                       300 PRV               10               0   ;
+ PBC_M4               J_GisoziML           PBC_M4_out                       300 PRV               10               0   ;
+ PBC_M5               J_GisoziML           PBC_M5_out                       300 PRV               10               0   ;
+ PRV_M6               J_A0                 PRV_M6_out                       300 PRV               10               0   ;
+ PBC_M12              PBC_M12_in           PBC_M12_out                      300 PRV               10               0   ;
+ PRV_K-Ga3S           M14_out              PRV_K-Ga3S_out                   200 PRV               10               0   ;
+ PRV_M16              J_Gacuriro           PRV_M16_out                      300 PRV               10               0   ;
+ PRV_M17              J_Nyarutarama        PRV_M17_out                      300 PRV               10               0   ;
+
+[TAGS]
+;type      name       tag       
+
+[DEMANDS]
+;ID        Demand     Pattern   
+K-Gi1_hi   0.3278518221747388 diurnal    ;consumption
+K-Gi1_hi   0.1592979878917379 flat       ;leakage
+K-Gi1_mid  0.3278518221747388 diurnal    ;consumption
+K-Gi1_mid  0.1592979878917379 flat       ;leakage
+K-Gi1_lo   0.3278518221747388 diurnal    ;consumption
+K-Gi1_lo   0.1592979878917379 flat       ;leakage
+K-Gi2_hi   1.5910456076127033 diurnal    ;consumption
+K-Gi2_hi   0.773063764768728 flat       ;leakage
+K-Gi2_mid  1.5910456076127033 diurnal    ;consumption
+K-Gi2_mid  0.773063764768728 flat       ;leakage
+K-Gi2_lo   1.5910456076127033 diurnal    ;consumption
+K-Gi2_lo   0.773063764768728 flat       ;leakage
+K-Gi3N_hi  1.6714014463810216 diurnal    ;consumption
+K-Gi3N_hi  0.8121073892519971 flat       ;leakage
+K-Gi3N_mid 1.6714014463810216 diurnal    ;consumption
+K-Gi3N_mid 0.8121073892519971 flat       ;leakage
+K-Gi3N_lo  1.6714014463810216 diurnal    ;consumption
+K-Gi3N_lo  0.8121073892519971 flat       ;leakage
+K-Gi3S_hi  1.6714014463810216 diurnal    ;consumption
+K-Gi3S_hi  0.8121073892519971 flat       ;leakage
+K-Gi3S_mid 1.6714014463810216 diurnal    ;consumption
+K-Gi3S_mid 0.8121073892519971 flat       ;leakage
+K-Gi3S_lo  1.6714014463810216 diurnal    ;consumption
+K-Gi3S_lo  0.8121073892519971 flat       ;leakage
+K-Gi4_hi   1.6714014463810216 diurnal    ;consumption
+K-Gi4_hi   0.8121073892519971 flat       ;leakage
+K-Gi4_mid  1.6714014463810216 diurnal    ;consumption
+K-Gi4_mid  0.8121073892519971 flat       ;leakage
+K-Gi4_lo   1.6714014463810216 diurnal    ;consumption
+K-Gi4_lo   0.8121073892519971 flat       ;leakage
+K-Gi5_hi   1.5910456076127033 diurnal    ;consumption
+K-Gi5_hi   0.773063764768728 flat       ;leakage
+K-Gi5_mid  1.5910456076127033 diurnal    ;consumption
+K-Gi5_mid  0.773063764768728 flat       ;leakage
+K-Gi5_lo   1.5910456076127033 diurnal    ;consumption
+K-Gi5_lo   0.773063764768728 flat       ;leakage
+K-F1_hi    0.6285351139907089 diurnal    ;consumption
+K-F1_hi    0.3053952188335242 flat       ;leakage
+K-F1_mid   0.6285351139907089 diurnal    ;consumption
+K-F1_mid   0.3053952188335242 flat       ;leakage
+K-F1_lo    0.6285351139907089 diurnal    ;consumption
+K-F1_lo    0.3053952188335242 flat       ;leakage
+K-F2_hi    1.6922099222826779 diurnal    ;consumption
+K-F2_hi    0.8222178968594882 flat       ;leakage
+K-F2_mid   1.6922099222826779 diurnal    ;consumption
+K-F2_mid   0.8222178968594882 flat       ;leakage
+K-F2_lo    1.6922099222826779 diurnal    ;consumption
+K-F2_lo    0.8222178968594882 flat       ;leakage
+K-K1_hi    0.6285351139907089 diurnal    ;consumption
+K-K1_hi    0.3053952188335242 flat       ;leakage
+K-K1_mid   0.6285351139907089 diurnal    ;consumption
+K-K1_mid   0.3053952188335242 flat       ;leakage
+K-K1_lo    0.6285351139907089 diurnal    ;consumption
+K-K1_lo    0.3053952188335242 flat       ;leakage
+K-K2W_hi   0.6285351139907089 diurnal    ;consumption
+K-K2W_hi   0.3053952188335242 flat       ;leakage
+K-K2W_mid  0.6285351139907089 diurnal    ;consumption
+K-K2W_mid  0.3053952188335242 flat       ;leakage
+K-K2W_lo   0.6285351139907089 diurnal    ;consumption
+K-K2W_lo   0.3053952188335242 flat       ;leakage
+K-KB_hi    2.6881963336833397 diurnal    ;consumption
+K-KB_hi    1.3061518590110728 flat       ;leakage
+K-KB_mid   2.6881963336833397 diurnal    ;consumption
+K-KB_mid   1.3061518590110728 flat       ;leakage
+K-KB_lo    2.6881963336833397 diurnal    ;consumption
+K-KB_lo    1.3061518590110728 flat       ;leakage
+K-K2S_hi   0.6285351139907089 diurnal    ;consumption
+K-K2S_hi   0.3053952188335242 flat       ;leakage
+K-K2S_mid  0.6285351139907089 diurnal    ;consumption
+K-K2S_mid  0.3053952188335242 flat       ;leakage
+K-K2S_lo   0.6285351139907089 diurnal    ;consumption
+K-K2S_lo   0.3053952188335242 flat       ;leakage
+K-Ga3W_hi  0.6285351139907089 diurnal    ;consumption
+K-Ga3W_hi  0.3053952188335242 flat       ;leakage
+K-Ga3W_mid 0.6285351139907089 diurnal    ;consumption
+K-Ga3W_mid 0.3053952188335242 flat       ;leakage
+K-Ga3W_lo  0.6285351139907089 diurnal    ;consumption
+K-Ga3W_lo  0.3053952188335242 flat       ;leakage
+K-Ga3N_hi  0.6285351139907089 diurnal    ;consumption
+K-Ga3N_hi  0.3053952188335242 flat       ;leakage
+K-Ga3N_mid 0.6285351139907089 diurnal    ;consumption
+K-Ga3N_mid 0.3053952188335242 flat       ;leakage
+K-Ga3N_lo  0.6285351139907089 diurnal    ;consumption
+K-Ga3N_lo  0.3053952188335242 flat       ;leakage
+K-Ga2N_hi  1.1603725181366937 diurnal    ;consumption
+K-Ga2N_hi  0.5638065578465064 flat       ;leakage
+K-Ga2N_mid 1.1603725181366937 diurnal    ;consumption
+K-Ga2N_mid 0.5638065578465064 flat       ;leakage
+K-Ga2N_lo  1.1603725181366937 diurnal    ;consumption
+K-Ga2N_lo  0.5638065578465064 flat       ;leakage
+K-Ga2W_hi  1.1603725181366937 diurnal    ;consumption
+K-Ga2W_hi  0.5638065578465064 flat       ;leakage
+K-Ga2W_mid 1.1603725181366937 diurnal    ;consumption
+K-Ga2W_mid 0.5638065578465064 flat       ;leakage
+K-Ga2W_lo  1.1603725181366937 diurnal    ;consumption
+K-Ga2W_lo  0.5638065578465064 flat       ;leakage
+K-Ga2V_hi  1.1603725181366937 diurnal    ;consumption
+K-Ga2V_hi  0.5638065578465064 flat       ;leakage
+K-Ga2V_mid 1.1603725181366937 diurnal    ;consumption
+K-Ga2V_mid 0.5638065578465064 flat       ;leakage
+K-Ga2V_lo  1.1603725181366937 diurnal    ;consumption
+K-Ga2V_lo  0.5638065578465064 flat       ;leakage
+K-Ga3S_hi  1.1603725181366937 diurnal    ;consumption
+K-Ga3S_hi  0.5638065578465064 flat       ;leakage
+K-Ga3S_mid 1.1603725181366937 diurnal    ;consumption
+K-Ga3S_mid 0.5638065578465064 flat       ;leakage
+K-Ga3S_lo  1.1603725181366937 diurnal    ;consumption
+K-Ga3S_lo  0.5638065578465064 flat       ;leakage
+R-N1N_hi   1.1603725181366937 diurnal    ;consumption
+R-N1N_hi   0.5638065578465064 flat       ;leakage
+R-N1N_mid  1.1603725181366937 diurnal    ;consumption
+R-N1N_mid  0.5638065578465064 flat       ;leakage
+R-N1N_lo   1.1603725181366937 diurnal    ;consumption
+R-N1N_lo   0.5638065578465064 flat       ;leakage
+K-Ga1N_hi  1.590677326945717 diurnal    ;consumption
+K-Ga1N_hi  0.7728848230479191 flat       ;leakage
+K-Ga1N_mid 1.590677326945717 diurnal    ;consumption
+K-Ga1N_mid 0.7728848230479191 flat       ;leakage
+K-Ga1N_lo  1.590677326945717 diurnal    ;consumption
+K-Ga1N_lo  0.7728848230479191 flat       ;leakage
+K-Ga1S_hi  1.590677326945717 diurnal    ;consumption
+K-Ga1S_hi  0.7728848230479191 flat       ;leakage
+K-Ga1S_mid 1.590677326945717 diurnal    ;consumption
+K-Ga1S_mid 0.7728848230479191 flat       ;leakage
+K-Ga1S_lo  1.590677326945717 diurnal    ;consumption
+K-Ga1S_lo  0.7728848230479191 flat       ;leakage
+R-N1_hi    2.417442746118111 diurnal    ;consumption
+R-N1_hi    1.174596995513555 flat       ;leakage
+R-N1_mid   2.417442746118111 diurnal    ;consumption
+R-N1_mid   1.174596995513555 flat       ;leakage
+R-N1_lo    2.417442746118111 diurnal    ;consumption
+R-N1_lo    1.174596995513555 flat       ;leakage
+R-N2W_hi   1.4794749606242839 diurnal    ;consumption
+R-N2W_hi   0.7188533612542954 flat       ;leakage
+R-N2W_mid  1.4794749606242839 diurnal    ;consumption
+R-N2W_mid  0.7188533612542954 flat       ;leakage
+R-N2W_lo   1.4794749606242839 diurnal    ;consumption
+R-N2W_lo   0.7188533612542954 flat       ;leakage
+R-N2E_hi   1.4794749606242839 diurnal    ;consumption
+R-N2E_hi   0.7188533612542954 flat       ;leakage
+R-N2E_mid  1.4794749606242839 diurnal    ;consumption
+R-N2E_mid  0.7188533612542954 flat       ;leakage
+R-N2E_lo   1.4794749606242839 diurnal    ;consumption
+R-N2E_lo   0.7188533612542954 flat       ;leakage
+
+[STATUS]
+;ID        Setting   
+
+[PATTERNS]
+;ID        Multipliers
+
+diurnal 0.313200 0.244600 0.217100 0.217100 0.313200 0.724900
+diurnal 1.548400 1.891500 1.685700 1.273900 1.068100 0.999400
+diurnal 1.068100 0.999400 0.930800 0.930800 1.068100 1.342500
+diurnal 1.685700 1.754300 1.479800 1.068100 0.724900 0.450400
+
+flat 1.000000
+
+[CURVES]
+;ID         X-Value      Y-Value     
+
+[CONTROLS]
+
+[RULES]
+
+[ENERGY]
+GLOBAL PRICE           0.0000
+
+[EMITTERS]
+;ID        Flow coefficient
+
+[QUALITY]
+
+[SOURCES]
+;Node      Type       Quality    Pattern   
+
+[REACTIONS]
+;Type           Pipe/Tank               Coefficient
+
+ ORDER BULK 1
+ ORDER TANK 1
+ ORDER WALL 1
+ GLOBAL BULK 0.0000    
+ GLOBAL WALL 0.0000    
+
+[MIXING]
+;Tank ID             Model Fraction
+
+[TIMES]
+DURATION             24:00:00
+HYDRAULIC TIMESTEP   00:15:00
+QUALITY TIMESTEP     00:06:00
+PATTERN TIMESTEP     01:00:00
+PATTERN START        00:00:00
+REPORT TIMESTEP      00:15:00
+REPORT START         00:00:00
+START CLOCKTIME      00:00:00 AM
+RULE TIMESTEP        00:06:00
+STATISTIC            NONE      
+
+[REPORT]
+
+[OPTIONS]
+UNITS                LPS                 
+HEADLOSS             H-W                 
+SPECIFIC GRAVITY     1
+VISCOSITY            1
+TRIALS               200
+ACCURACY             0.001
+CHECKFREQ            2
+MAXCHECK             10
+UNBALANCED           STOP                
+PATTERN              1                   
+DEMAND MULTIPLIER    1
+DEMAND MODEL         PDA
+MINIMUM PRESSURE     0.00
+REQUIRED PRESSURE    10.00
+PRESSURE EXPONENT    0.5
+EMITTER EXPONENT     0.5
+QUALITY              NONE                
+DIFFUSIVITY          1
+TOLERANCE            0.01
+
+[COORDINATES]
+;Node      X-Coord    Y-Coord   
+R_Ntora             5.600000000         -4.240000000
+R_NtoraET           5.430000000         -4.000000000
+R_Masoro           15.710000000         -6.110000000
+J_A0                5.640000000         -4.360000000
+J_B0                5.740000000         -4.170000000
+J_GisoziML          5.400000000         -4.860000000
+J_Fawe              7.360000000         -3.970000000
+J_Kagugu            8.260000000         -3.830000000
+J_Batsinda          8.210000000         -2.400000000
+J_Gacuriro          9.860000000         -5.000000000
+J_Nyarutarama         10.860000000         -7.210000000
+J_NorthRing         13.310000000         -3.310000000
+J_Kacyiru           7.540000000         -6.040000000
+J_Kininya4         11.710000000         -4.710000000
+J_Kibagabaga         11.930000000         -5.860000000
+J_RemeraGolf8         12.640000000         -8.000000000
+T_Fawe              7.360000000         -3.740000000
+T_Fawe_in           7.360000000         -3.740000000
+T_Kagugu            8.430000000         -3.600000000
+T_Kagugu_in          8.430000000         -3.600000000
+T_Batsinda          8.430000000         -2.170000000
+T_Batsinda_in          8.430000000         -2.170000000
+T_Gacuriro          9.570000000         -4.790000000
+T_Gacuriro_in          9.570000000         -4.790000000
+T_Nyarutarama         10.570000000         -7.000000000
+T_Nyarutarama_in         10.570000000         -7.000000000
+M1_out              5.430000000         -4.200000000
+K-Gi1_hi            5.730000000         -4.550000000
+K-Gi1_mid           5.730000000         -4.800000000
+K-Gi1_lo            5.730000000         -5.050000000
+M2_out              5.640000000         -4.560000000
+K-Gi2_hi            5.940000000         -4.910000000
+K-Gi2_mid           5.940000000         -5.160000000
+K-Gi2_lo            5.940000000         -5.410000000
+PBC_M3_out          5.640000000         -4.460000000
+M3_out              5.640000000         -4.560000000
+K-Gi3N_hi           6.240000000         -4.760000000
+K-Gi3N_mid          6.240000000         -5.010000000
+K-Gi3N_lo           6.240000000         -5.260000000
+PBC_M4_out          5.400000000         -4.960000000
+M4_out              5.400000000         -5.060000000
+K-Gi3S_hi           5.700000000         -5.410000000
+K-Gi3S_mid          5.700000000         -5.660000000
+K-Gi3S_lo           5.700000000         -5.910000000
+PBC_M5_out          5.400000000         -4.960000000
+M5_out              5.400000000         -5.060000000
+K-Gi4_hi            6.000000000         -5.260000000
+K-Gi4_mid           6.000000000         -5.510000000
+K-Gi4_lo            6.000000000         -5.760000000
+PRV_M6_out          5.640000000         -4.460000000
+M6_out              5.640000000         -4.560000000
+K-Gi5_hi            6.540000000         -4.910000000
+K-Gi5_mid           6.540000000         -5.160000000
+K-Gi5_lo            6.540000000         -5.410000000
+M7_out              8.430000000         -3.800000000
+K-F1_hi             8.730000000         -4.150000000
+K-F1_mid            8.730000000         -4.400000000
+K-F1_lo             8.730000000         -4.650000000
+M8_out              7.360000000         -3.940000000
+K-F2_hi             7.660000000         -4.290000000
+K-F2_mid            7.660000000         -4.540000000
+K-F2_lo             7.660000000         -4.790000000
+M9_out              8.430000000         -3.800000000
+K-K1_hi             9.030000000         -4.000000000
+K-K1_mid            9.030000000         -4.250000000
+K-K1_lo             9.030000000         -4.500000000
+K-K2W_hi            9.330000000         -4.150000000
+K-K2W_mid           9.330000000         -4.400000000
+K-K2W_lo            9.330000000         -4.650000000
+M10_out             8.430000000         -2.370000000
+K-KB_hi             8.730000000         -2.720000000
+K-KB_mid            8.730000000         -2.970000000
+K-KB_lo             8.730000000         -3.220000000
+M11_out             8.430000000         -3.800000000
+K-K2S_hi            9.630000000         -4.000000000
+K-K2S_mid           9.630000000         -4.250000000
+K-K2S_lo            9.630000000         -4.500000000
+PBC_M12_out          8.430000000         -3.700000000
+PBC_M12_in          8.430000000         -3.650000000
+M12_out             8.430000000         -3.800000000
+K-Ga3W_hi           9.930000000         -4.150000000
+K-Ga3W_mid          9.930000000         -4.400000000
+K-Ga3W_lo           9.930000000         -4.650000000
+K-Ga3N_hi          10.230000000         -4.000000000
+K-Ga3N_mid         10.230000000         -4.250000000
+K-Ga3N_lo          10.230000000         -4.500000000
+M13_out             9.570000000         -4.990000000
+K-Ga2N_hi           9.870000000         -5.340000000
+K-Ga2N_mid          9.870000000         -5.590000000
+K-Ga2N_lo           9.870000000         -5.840000000
+M14_out             9.570000000         -4.990000000
+K-Ga2W_hi          10.170000000         -5.190000000
+K-Ga2W_mid         10.170000000         -5.440000000
+K-Ga2W_lo          10.170000000         -5.690000000
+K-Ga2V_hi          10.470000000         -5.340000000
+K-Ga2V_mid         10.470000000         -5.590000000
+K-Ga2V_lo          10.470000000         -5.840000000
+PRV_K-Ga3S_out         10.770000000         -5.090000000
+K-Ga3S_hi          10.770000000         -5.190000000
+K-Ga3S_mid         10.770000000         -5.440000000
+K-Ga3S_lo          10.770000000         -5.690000000
+M15_out             9.570000000         -4.990000000
+R-N1N_hi           11.070000000         -5.340000000
+R-N1N_mid          11.070000000         -5.590000000
+R-N1N_lo           11.070000000         -5.840000000
+PRV_M16_out          9.860000000         -5.100000000
+M16_out             9.860000000         -5.200000000
+K-Ga1N_hi          10.160000000         -5.550000000
+K-Ga1N_mid         10.160000000         -5.800000000
+K-Ga1N_lo          10.160000000         -6.050000000
+K-Ga1S_hi          10.460000000         -5.400000000
+K-Ga1S_mid         10.460000000         -5.650000000
+K-Ga1S_lo          10.460000000         -5.900000000
+PRV_M17_out         10.860000000         -7.310000000
+M17_out            10.860000000         -7.410000000
+R-N1_hi            11.160000000         -7.760000000
+R-N1_mid           11.160000000         -8.010000000
+R-N1_lo            11.160000000         -8.260000000
+M18_out            10.570000000         -7.200000000
+R-N2W_hi           10.870000000         -7.550000000
+R-N2W_mid          10.870000000         -7.800000000
+R-N2W_lo           10.870000000         -8.050000000
+R-N2E_hi           11.170000000         -7.400000000
+R-N2E_mid          11.170000000         -7.650000000
+R-N2E_lo           11.170000000         -7.900000000
+
+[VERTICES]
+;Link      X-Coord    Y-Coord   
+
+[LABELS]
+
+[BACKDROP]
+UNITS    NONE
+
+[END]

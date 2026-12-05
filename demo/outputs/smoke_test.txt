@@ -1,0 +1,1 @@
+demo smoke test passed: app ran headless; 4 alerts reached by 'Next alert'; 4 of the 4 Confirm decisions were marked correct from ground truth.

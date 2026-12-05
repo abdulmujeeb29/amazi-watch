@@ -1,0 +1,124 @@
+link,type,start,end,diameter_mm,length_m,material,value_type,note
+LineA_out,pipe,R_Ntora,J_A0,400.0,50.0,DI,approx (map),Line A outlet (meter LineA_out). DN400 DI observed
+A1,pipe,J_A0,J_GisoziML,400.0,700.0,DI,approx (map),Line A Ntora -> Gisozi-Middle & Low SR
+LineA_end,pipe,J_GisoziML,J_Kacyiru,400.0,3400.0,DI,approx (map),Line A -> Kacyiru supply area (meter LineA_end)
+LineB_out,pipe,R_Ntora,J_B0,500.0,50.0,DI,approx (map),Line B outlet (meter LineB_out). DN500 DI observed
+B1,pipe,J_B0,J_Fawe,500.0,1800.0,DI,approx (map),Line B Ntora -> Fawe SR
+B2,pipe,J_Fawe,J_Kagugu,500.0,900.0,DI,approx (map),Line B Fawe -> Kagugu
+B3,pipe,J_Kagugu,J_Gacuriro,500.0,2200.0,DI,approx (map),Line B Kagugu -> Gacuriro
+B4,pipe,J_Gacuriro,J_Nyarutarama,500.0,2850.0,DI,approx (map),Line B Gacuriro -> Nyarutarama SR
+B5,pipe,J_Nyarutarama,J_RemeraGolf8,500.0,2200.0,DI,approx (map),Line B Nyarutarama -> Nyarutarama ET / Remera Golf 8
+Batsinda_main,pipe,J_Kagugu,J_Batsinda,200.0,1700.0,DI,approx (map),Kagugu -> Batsinda SR (map class <=200 mm)
+Kibagabaga,pipe,J_Gacuriro,J_Kininya4,300.0,1700.0,DI,approx (map),"Kibagabaga branch (meter Kibagabaga, DN300 observed)"
+Kib2,pipe,J_Kininya4,J_Kibagabaga,200.0,900.0,DI,approx (map),Kininya4 -> Kibagabaga SR (map class <=200 mm)
+NR1,pipe,R_Ntora,J_NorthRing,600.0,12800.0,DI,approx (map),"North Ring Ntora -> Bumbogo offtake (Fig 2-2.3 chainage; 600 mm used throughout, simplified)"
+NR2,pipe,J_NorthRing,R_Masoro,500.0,4950.0,DI,approx (map),North Ring Bumbogo offtake -> Masoro SR (Fig 2-2.3 chainage)
+FCV_Fawe,FCV,J_Fawe,T_Fawe_in,300.0,0.0,,assumed,"Block reservoir inflow control (ball tap / level valve, PDF p.122). Setting = average daily demand"
+T_Fawe_inlet,pipe,T_Fawe_in,T_Fawe,300.0,20.0,DI,assumed,short pipe into the tank
+FCV_Kagugu,FCV,J_Kagugu,T_Kagugu_in,300.0,0.0,,assumed,"Block reservoir inflow control (ball tap / level valve, PDF p.122). Setting = average daily demand"
+T_Kagugu_inlet,pipe,T_Kagugu_in,T_Kagugu,300.0,20.0,DI,assumed,short pipe into the tank
+FCV_Batsinda,FCV,J_Batsinda,T_Batsinda_in,300.0,0.0,,assumed,"Block reservoir inflow control (ball tap / level valve, PDF p.122). Setting = average daily demand"
+T_Batsinda_inlet,pipe,T_Batsinda_in,T_Batsinda,300.0,20.0,DI,assumed,short pipe into the tank
+FCV_Gacuriro,FCV,J_Gacuriro,T_Gacuriro_in,300.0,0.0,,assumed,"Block reservoir inflow control (ball tap / level valve, PDF p.122). Setting = average daily demand"
+T_Gacuriro_inlet,pipe,T_Gacuriro_in,T_Gacuriro,300.0,20.0,DI,assumed,short pipe into the tank
+FCV_Nyarutarama,FCV,J_Nyarutarama,T_Nyarutarama_in,300.0,0.0,,assumed,"Block reservoir inflow control (ball tap / level valve, PDF p.122). Setting = average daily demand"
+T_Nyarutarama_inlet,pipe,T_Nyarutarama_in,T_Nyarutarama,300.0,20.0,DI,assumed,short pipe into the tank
+M1,pipe,R_NtoraET,M1_out,100.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M1 (DN observed, Fig 2-2.10)"
+K-Gi1_main,pipe,M1_out,K-Gi1_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-Gi1_p1,pipe,K-Gi1_hi,K-Gi1_mid,160.0,1000.0,HDPE,assumed,inside block
+K-Gi1_p2,pipe,K-Gi1_mid,K-Gi1_lo,160.0,1000.0,HDPE,assumed,inside block
+M2,pipe,J_A0,M2_out,250.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M2 (DN observed, Fig 2-2.10)"
+K-Gi2_main,pipe,M2_out,K-Gi2_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-Gi2_p1,pipe,K-Gi2_hi,K-Gi2_mid,160.0,1000.0,HDPE,assumed,inside block
+K-Gi2_p2,pipe,K-Gi2_mid,K-Gi2_lo,160.0,1000.0,HDPE,assumed,inside block
+PBC_M3,PRV,J_A0,PBC_M3_out,300.0,0.0,,assumed,PBC modelled as a PRV holding head 1491.2 m (assumed level)
+M3,pipe,PBC_M3_out,M3_out,200.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M3 (DN observed, Fig 2-2.10)"
+K-Gi3N_main,pipe,M3_out,K-Gi3N_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-Gi3N_p1,pipe,K-Gi3N_hi,K-Gi3N_mid,160.0,1000.0,HDPE,assumed,inside block
+K-Gi3N_p2,pipe,K-Gi3N_mid,K-Gi3N_lo,160.0,1000.0,HDPE,assumed,inside block
+PBC_M4,PRV,J_GisoziML,PBC_M4_out,300.0,0.0,,assumed,PBC modelled as a PRV holding head 1516.8 m (assumed level)
+M4,pipe,PBC_M4_out,M4_out,300.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M4 (DN observed, Fig 2-2.10)"
+K-Gi3S_main,pipe,M4_out,K-Gi3S_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-Gi3S_p1,pipe,K-Gi3S_hi,K-Gi3S_mid,160.0,1000.0,HDPE,assumed,inside block
+K-Gi3S_p2,pipe,K-Gi3S_mid,K-Gi3S_lo,160.0,1000.0,HDPE,assumed,inside block
+PBC_M5,PRV,J_GisoziML,PBC_M5_out,300.0,0.0,,assumed,PBC modelled as a PRV holding head 1475.5 m (assumed level)
+M5,pipe,PBC_M5_out,M5_out,300.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M5 (DN observed, Fig 2-2.10)"
+K-Gi4_main,pipe,M5_out,K-Gi4_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-Gi4_p1,pipe,K-Gi4_hi,K-Gi4_mid,160.0,1000.0,HDPE,assumed,inside block
+K-Gi4_p2,pipe,K-Gi4_mid,K-Gi4_lo,160.0,1000.0,HDPE,assumed,inside block
+PRV_M6,PRV,J_A0,PRV_M6_out,300.0,0.0,,assumed,PRV modelled as a PRV holding head 1502.5 m (assumed level)
+M6,pipe,PRV_M6_out,M6_out,100.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M6 (DN observed, Fig 2-2.10)"
+K-Gi5_main,pipe,M6_out,K-Gi5_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-Gi5_p1,pipe,K-Gi5_hi,K-Gi5_mid,160.0,1000.0,HDPE,assumed,inside block
+K-Gi5_p2,pipe,K-Gi5_mid,K-Gi5_lo,160.0,1000.0,HDPE,assumed,inside block
+M7,pipe,T_Kagugu,M7_out,150.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M7 (DN observed, Fig 2-2.10)"
+K-F1_main,pipe,M7_out,K-F1_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-F1_p1,pipe,K-F1_hi,K-F1_mid,160.0,1000.0,HDPE,assumed,inside block
+K-F1_p2,pipe,K-F1_mid,K-F1_lo,160.0,1000.0,HDPE,assumed,inside block
+M8,pipe,T_Fawe,M8_out,300.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M8 (DN observed, Fig 2-2.10)"
+K-F2_main,pipe,M8_out,K-F2_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-F2_p1,pipe,K-F2_hi,K-F2_mid,160.0,1000.0,HDPE,assumed,inside block
+K-F2_p2,pipe,K-F2_mid,K-F2_lo,160.0,1000.0,HDPE,assumed,inside block
+M9,pipe,T_Kagugu,M9_out,250.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M9 (DN observed, Fig 2-2.10)"
+K-K1_main,pipe,M9_out,K-K1_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-K1_p1,pipe,K-K1_hi,K-K1_mid,160.0,1000.0,HDPE,assumed,inside block
+K-K1_p2,pipe,K-K1_mid,K-K1_lo,160.0,1000.0,HDPE,assumed,inside block
+K-K2W_main,pipe,M9_out,K-K2W_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-K2W_p1,pipe,K-K2W_hi,K-K2W_mid,160.0,1000.0,HDPE,assumed,inside block
+K-K2W_p2,pipe,K-K2W_mid,K-K2W_lo,160.0,1000.0,HDPE,assumed,inside block
+M10,pipe,T_Batsinda,M10_out,300.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M10 (DN observed, Fig 2-2.10)"
+K-KB_main,pipe,M10_out,K-KB_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-KB_p1,pipe,K-KB_hi,K-KB_mid,160.0,1000.0,HDPE,assumed,inside block
+K-KB_p2,pipe,K-KB_mid,K-KB_lo,160.0,1000.0,HDPE,assumed,inside block
+M11,pipe,T_Kagugu,M11_out,300.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M11 (DN observed, Fig 2-2.10)"
+K-K2S_main,pipe,M11_out,K-K2S_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-K2S_p1,pipe,K-K2S_hi,K-K2S_mid,160.0,1000.0,HDPE,assumed,inside block
+K-K2S_p2,pipe,K-K2S_mid,K-K2S_lo,160.0,1000.0,HDPE,assumed,inside block
+PBC_M12_pipe,pipe,T_Kagugu,PBC_M12_in,300.0,10.0,DI,assumed,short pipe to the valve
+PBC_M12,PRV,PBC_M12_in,PBC_M12_out,300.0,0.0,,assumed,PBC modelled as a PRV holding head 1468.5 m (assumed level)
+M12,pipe,PBC_M12_out,M12_out,300.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M12 (DN observed, Fig 2-2.10)"
+K-Ga3W_main,pipe,M12_out,K-Ga3W_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-Ga3W_p1,pipe,K-Ga3W_hi,K-Ga3W_mid,160.0,1000.0,HDPE,assumed,inside block
+K-Ga3W_p2,pipe,K-Ga3W_mid,K-Ga3W_lo,160.0,1000.0,HDPE,assumed,inside block
+K-Ga3N_main,pipe,M12_out,K-Ga3N_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-Ga3N_p1,pipe,K-Ga3N_hi,K-Ga3N_mid,160.0,1000.0,HDPE,assumed,inside block
+K-Ga3N_p2,pipe,K-Ga3N_mid,K-Ga3N_lo,160.0,1000.0,HDPE,assumed,inside block
+M13,pipe,T_Gacuriro,M13_out,300.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M13 (DN observed, Fig 2-2.10)"
+K-Ga2N_main,pipe,M13_out,K-Ga2N_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-Ga2N_p1,pipe,K-Ga2N_hi,K-Ga2N_mid,160.0,1000.0,HDPE,assumed,inside block
+K-Ga2N_p2,pipe,K-Ga2N_mid,K-Ga2N_lo,160.0,1000.0,HDPE,assumed,inside block
+M14,pipe,T_Gacuriro,M14_out,300.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M14 (DN observed, Fig 2-2.10)"
+K-Ga2W_main,pipe,M14_out,K-Ga2W_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-Ga2W_p1,pipe,K-Ga2W_hi,K-Ga2W_mid,160.0,1000.0,HDPE,assumed,inside block
+K-Ga2W_p2,pipe,K-Ga2W_mid,K-Ga2W_lo,160.0,1000.0,HDPE,assumed,inside block
+K-Ga2V_main,pipe,M14_out,K-Ga2V_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-Ga2V_p1,pipe,K-Ga2V_hi,K-Ga2V_mid,160.0,1000.0,HDPE,assumed,inside block
+K-Ga2V_p2,pipe,K-Ga2V_mid,K-Ga2V_lo,160.0,1000.0,HDPE,assumed,inside block
+PRV_K-Ga3S,PRV,M14_out,PRV_K-Ga3S_out,200.0,0.0,,assumed,PRV holding head 1457.2 m (assumed level)
+K-Ga3S_main,pipe,PRV_K-Ga3S_out,K-Ga3S_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-Ga3S_p1,pipe,K-Ga3S_hi,K-Ga3S_mid,160.0,1000.0,HDPE,assumed,inside block
+K-Ga3S_p2,pipe,K-Ga3S_mid,K-Ga3S_lo,160.0,1000.0,HDPE,assumed,inside block
+M15,pipe,T_Gacuriro,M15_out,300.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M15 (DN observed, Fig 2-2.10)"
+R-N1N_main,pipe,M15_out,R-N1N_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+R-N1N_p1,pipe,R-N1N_hi,R-N1N_mid,160.0,1000.0,HDPE,assumed,inside block
+R-N1N_p2,pipe,R-N1N_mid,R-N1N_lo,160.0,1000.0,HDPE,assumed,inside block
+PRV_M16,PRV,J_Gacuriro,PRV_M16_out,300.0,0.0,,assumed,PRV modelled as a PRV holding head 1514.2 m (assumed level)
+M16,pipe,PRV_M16_out,M16_out,300.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M16 (DN observed, Fig 2-2.10)"
+K-Ga1N_main,pipe,M16_out,K-Ga1N_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-Ga1N_p1,pipe,K-Ga1N_hi,K-Ga1N_mid,160.0,1000.0,HDPE,assumed,inside block
+K-Ga1N_p2,pipe,K-Ga1N_mid,K-Ga1N_lo,160.0,1000.0,HDPE,assumed,inside block
+K-Ga1S_main,pipe,M16_out,K-Ga1S_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+K-Ga1S_p1,pipe,K-Ga1S_hi,K-Ga1S_mid,160.0,1000.0,HDPE,assumed,inside block
+K-Ga1S_p2,pipe,K-Ga1S_mid,K-Ga1S_lo,160.0,1000.0,HDPE,assumed,inside block
+PRV_M17,PRV,J_Nyarutarama,PRV_M17_out,300.0,0.0,,assumed,PRV modelled as a PRV holding head 1499.2 m (assumed level)
+M17,pipe,PRV_M17_out,M17_out,300.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M17 (DN observed, Fig 2-2.10)"
+R-N1_main,pipe,M17_out,R-N1_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+R-N1_p1,pipe,R-N1_hi,R-N1_mid,160.0,1000.0,HDPE,assumed,inside block
+R-N1_p2,pipe,R-N1_mid,R-N1_lo,160.0,1000.0,HDPE,assumed,inside block
+M18,pipe,T_Nyarutarama,M18_out,300.0,10.0,DI,observed (DN) / assumed (length),"JICA block-inlet flow meter M18 (DN observed, Fig 2-2.10)"
+R-N2W_main,pipe,M18_out,R-N2W_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+R-N2W_p1,pipe,R-N2W_hi,R-N2W_mid,160.0,1000.0,HDPE,assumed,inside block
+R-N2W_p2,pipe,R-N2W_mid,R-N2W_lo,160.0,1000.0,HDPE,assumed,inside block
+R-N2E_main,pipe,M18_out,R-N2E_hi,200.0,500.0,HDPE,assumed,block distribution main (HDPE 160-355 mm per JICA; size assumed)
+R-N2E_p1,pipe,R-N2E_hi,R-N2E_mid,160.0,1000.0,HDPE,assumed,inside block
+R-N2E_p2,pipe,R-N2E_mid,R-N2E_lo,160.0,1000.0,HDPE,assumed,inside block

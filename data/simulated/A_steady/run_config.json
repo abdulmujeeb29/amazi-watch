@@ -1,0 +1,202 @@
+{
+  "_readme": "Config for sim/run_kigali_sim.py. Keys marked [observed] come from WASAC/JICA aggregates (Section 1). Everything else is [assumed] (our engineering choice).",
+  "network_id": "kigali_ntora_remera_v1",
+  "source": "simulated_kigali_wntr",
+  "master_seed": 20260,
+  "step_seconds": 900,
+  "chunk_days": 7,
+  "warmup_days": 2,
+  "tank_diameter_factor": 4.0,
+  "_tank_note": "[assumed] tank footprint x4**2 = 16x volume, so a switched-off zone does not fill its tank to the top within a few days (the full-tank case makes WNTR very slow).",
+  "datasets": {
+    "A": {
+      "purpose": "train / validation / test (steady supply and rationing)",
+      "start_date": "2027-01-04",
+      "wasac_weeks": [
+        0,
+        1,
+        2
+      ],
+      "splits": [
+        [
+          "train",
+          120
+        ],
+        [
+          "val",
+          30
+        ],
+        [
+          "test",
+          200
+        ]
+      ],
+      "supply_modes": [
+        "rationing",
+        "steady"
+      ],
+      "unseen_nodes_allowed_in": [
+        "test"
+      ],
+      "seed_offset": 1
+    },
+    "B": {
+      "purpose": "TEST ONLY: a different WASAC rationing week (never used for training or tuning)",
+      "start_date": "2027-09-06",
+      "wasac_weeks": [
+        3
+      ],
+      "splits": [
+        [
+          "test",
+          120
+        ]
+      ],
+      "supply_modes": [
+        "rationing",
+        "steady"
+      ],
+      "unseen_nodes_allowed_in": [
+        "test"
+      ],
+      "seed_offset": 2
+    }
+  },
+  "rationing": {
+    "_note": "[assumed] 'listed in the WASAC schedule on a date = zone is supplied that whole day'; switch-over at 00:00 (WASAC gives days only).",
+    "switch_hour": 0,
+    "zone_area": {
+      "Nyarutarama": "Nyarutarama",
+      "Gacuriro": "Rukurazo"
+    },
+    "_zone_area_note": "[assumed] one representative WASAC area per zone (the area_to_zone sim_zone_hint). Zones with no mapped area borrow a schedule from a randomly chosen area whose hint is 'none' (seeded).",
+    "borrow_zones": [
+      "Gisozi",
+      "Kagugu/Fawe"
+    ]
+  },
+  "bursts": {
+    "events_per_day": 0.8,
+    "zone_leak_counts": {
+      "Gacuriro": 57,
+      "Nyarutarama": 37
+    },
+    "_zone_leak_counts_note": "[observed] Section 1 leak counts per sim_zone_hint (assumed mapping). Gisozi and Kagugu/Fawe have no WASAC count, so they get the mean of the two [assumed].",
+    "duration_h": {
+      "median": 6.16,
+      "p25": 1.63,
+      "p75": 51.04,
+      "min": 0.5,
+      "max": 36.0,
+      "_note": "[observed] report-to-repair lognormal (Section 1); [assumed] truncated to min..max so every run finishes"
+    },
+    "share_large": 0.3,
+    "small_area_cm2": [
+      0.05,
+      1.0
+    ],
+    "large_area_cm2": [
+      3.0,
+      12.0
+    ],
+    "discharge_coeff": 0.75,
+    "small_pipe_dn_counts": {
+      "50": 2,
+      "63": 12,
+      "75": 1,
+      "90": 14
+    },
+    "large_pipe_dn_counts": {
+      "110": 1,
+      "140": 1,
+      "250": 1
+    },
+    "_pipe_note": "[observed] recorded WASAC diameters (counts). Hole areas and the small/large split are [assumed]. Only used as a label on the event.",
+    "share_overlap_switch": 0.25,
+    "switch_overlap_before_h": [
+      0.5,
+      10.0
+    ],
+    "switch_overlap_after_h": [
+      0.5,
+      12.0
+    ],
+    "heldout_node_share": 0.2,
+    "heldout_min_per_zone": 2,
+    "unseen_share_in_test": 0.3
+  },
+  "background_leakage": {
+    "leak_L_per_day_per_connection": 260,
+    "use_L_per_day_per_connection": 490,
+    "_note": "[observed] JICA 2021 (Table 2-1.2). Modelled as a flat demand per connection [assumed form]; WNTR pressure-dependent demand shuts it off with the zone."
+  },
+  "sensors": {
+    "_note": "[assumed] noise levels, typical of electromagnetic flow meters and pressure transmitters.",
+    "flow_rel_sigma": 0.02,
+    "flow_abs_sigma_m3h": 0.5,
+    "pressure_sigma_m": 0.3,
+    "pressure_bias_sigma_m": 0.2,
+    "dropout_prob": 0.003
+  },
+  "this_run": {
+    "run_id": "A_steady",
+    "dataset": "A",
+    "supply_mode": "steady",
+    "master_seed": 20260,
+    "zone_to_wasac_area": {
+      "Gacuriro": "Rukurazo",
+      "Gisozi": "Rubungo",
+      "Kagugu/Fawe": "Muhozi",
+      "Nyarutarama": "Nyarutarama"
+    },
+    "zone_area_note": {
+      "Gacuriro": "mapped (area_to_zone sim_zone_hint, assumed)",
+      "Gisozi": "borrowed from a random unmapped area (assumed, seeded)",
+      "Kagugu/Fawe": "borrowed from a random unmapped area (assumed, seeded)",
+      "Nyarutarama": "mapped (area_to_zone sim_zone_hint, assumed)"
+    },
+    "n_days": 350,
+    "start_date": "2027-01-04",
+    "heldout_nodes": [
+      "K-F1_hi",
+      "K-F2_mid",
+      "K-Ga2V_hi",
+      "K-Ga2W_hi",
+      "K-Ga2W_lo",
+      "K-Ga3S_mid",
+      "K-Ga3W_mid",
+      "K-Gi2_mid",
+      "K-Gi3S_hi",
+      "K-Gi4_lo",
+      "K-Gi5_hi",
+      "K-K1_hi",
+      "K-K2S_hi",
+      "R-N2E_hi",
+      "R-N2W_mid"
+    ],
+    "wasac_schedule_days": [
+      "2026-07-13",
+      "2026-07-14",
+      "2026-07-15",
+      "2026-07-16",
+      "2026-07-17",
+      "2026-07-18",
+      "2026-07-19",
+      "2026-07-27",
+      "2026-07-28",
+      "2026-07-29",
+      "2026-07-30",
+      "2026-07-31",
+      "2026-08-01",
+      "2026-08-02",
+      "2026-08-03",
+      "2026-08-04",
+      "2026-08-05",
+      "2026-08-06",
+      "2026-08-07",
+      "2026-08-08",
+      "2026-08-09"
+    ],
+    "network_file": "sim/kigali_network.inp"
+  }
+}

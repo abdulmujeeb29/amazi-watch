@@ -1,0 +1,47 @@
+sensor_id,kind,element,element_type,zone,blocks,jica_meter,value_type
+F_LineA_out,flow,LineA_out,link,Gisozi + Kacyiru (Line A),Ntora outlet Line A (DN400),LineA_out,observed (JICA meter location)
+F_LineA_end,flow,LineA_end,link,Kacyiru (end of Line A),Ntora Line A end,LineA_end,observed (JICA meter location)
+F_LineB_out,flow,LineB_out,link,Kagugu/Fawe + Gacuriro + Nyarutarama (Line B),Ntora outlet Line B (DN500),LineB_out,observed (JICA meter location)
+F_Kibagabaga,flow,Kibagabaga,link,Kibagabaga (outside the 4 large blocks),Kibagabaga branch,Kibagabaga,observed (JICA meter location)
+F_M1,flow,M1,link,Gisozi,K-Gi1,M1,observed (JICA meter location)
+F_M2,flow,M2,link,Gisozi,K-Gi2,M2,observed (JICA meter location)
+F_M3,flow,M3,link,Gisozi,K-Gi3N,M3,observed (JICA meter location)
+F_M4,flow,M4,link,Gisozi,K-Gi3S,M4,observed (JICA meter location)
+F_M5,flow,M5,link,Gisozi,K-Gi4,M5,observed (JICA meter location)
+F_M6,flow,M6,link,Gisozi,K-Gi5,M6,observed (JICA meter location)
+F_M7,flow,M7,link,Kagugu/Fawe,K-F1,M7,observed (JICA meter location)
+F_M8,flow,M8,link,Kagugu/Fawe,K-F2,M8,observed (JICA meter location)
+F_M9,flow,M9,link,Kagugu/Fawe,K-K1 & K-K2W,M9,observed (JICA meter location)
+F_M10,flow,M10,link,Kagugu/Fawe,K-KB,M10,observed (JICA meter location)
+F_M11,flow,M11,link,Kagugu/Fawe,K-K2S,M11,observed (JICA meter location)
+F_M12,flow,M12,link,Gacuriro,K-Ga3W & K-Ga3N,M12,observed (JICA meter location)
+F_M13,flow,M13,link,Gacuriro,K-Ga2N,M13,observed (JICA meter location)
+F_M14,flow,M14,link,Gacuriro,K-Ga2W & K-Ga2V & K-Ga3S,M14,observed (JICA meter location)
+F_M15,flow,M15,link,Gacuriro,R-N1N,M15,observed (JICA meter location)
+F_M16,flow,M16,link,Gacuriro,K-Ga1N & K-Ga1S,M16,observed (JICA meter location)
+F_M17,flow,M17,link,Nyarutarama,R-N1,M17,observed (JICA meter location)
+F_M18,flow,M18,link,Nyarutarama,R-N2W & R-N2E,M18,observed (JICA meter); R-N2E behind it is assumed
+P_K-Gi1,pressure,K-Gi1_mid,node,Gisozi,K-Gi1,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-Gi2,pressure,K-Gi2_mid,node,Gisozi,K-Gi2,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-Gi3N,pressure,K-Gi3N_mid,node,Gisozi,K-Gi3N,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-Gi3S,pressure,K-Gi3S_mid,node,Gisozi,K-Gi3S,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-Gi4,pressure,K-Gi4_mid,node,Gisozi,K-Gi4,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-Gi5,pressure,K-Gi5_mid,node,Gisozi,K-Gi5,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-F1,pressure,K-F1_mid,node,Kagugu/Fawe,K-F1,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-F2,pressure,K-F2_mid,node,Kagugu/Fawe,K-F2,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-K1,pressure,K-K1_mid,node,Kagugu/Fawe,K-K1,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-KB,pressure,K-KB_mid,node,Kagugu/Fawe,K-KB,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-K2W,pressure,K-K2W_mid,node,Kagugu/Fawe,K-K2W,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-K2S,pressure,K-K2S_mid,node,Kagugu/Fawe,K-K2S,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-Ga1N,pressure,K-Ga1N_mid,node,Gacuriro,K-Ga1N,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-Ga1S,pressure,K-Ga1S_mid,node,Gacuriro,K-Ga1S,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-Ga2W,pressure,K-Ga2W_mid,node,Gacuriro,K-Ga2W,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-Ga2N,pressure,K-Ga2N_mid,node,Gacuriro,K-Ga2N,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-Ga2V,pressure,K-Ga2V_mid,node,Gacuriro,K-Ga2V,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-Ga3W,pressure,K-Ga3W_mid,node,Gacuriro,K-Ga3W,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-Ga3N,pressure,K-Ga3N_mid,node,Gacuriro,K-Ga3N,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_K-Ga3S,pressure,K-Ga3S_mid,node,Gacuriro,K-Ga3S,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_R-N1N,pressure,R-N1N_mid,node,Gacuriro,R-N1N,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_R-N1,pressure,R-N1_mid,node,Nyarutarama,R-N1,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_R-N2E,pressure,R-N2E_mid,node,Nyarutarama,R-N2E,,"assumed (one pressure sensor per block, at mid-altitude)"
+P_R-N2W,pressure,R-N2W_mid,node,Nyarutarama,R-N2W,,"assumed (one pressure sensor per block, at mid-altitude)"

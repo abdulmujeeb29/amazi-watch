@@ -1,0 +1,5 @@
+sim/run_kigali_sim.py
+sim/kigali_sim_config.json
+sim/check_kigali_sim.py
+data/simulated
+docs/kigali_simulation.md

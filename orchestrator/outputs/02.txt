@@ -1,0 +1,10 @@
+sim/build_kigali_network.py
+sim/validate_kigali_network.py
+sim/kigali_network.inp
+sim/kigali_zones.csv
+sim/kigali_sensors.csv
+sim/kigali_pipes.csv
+sim/kigali_validation.csv
+docs/kigali_network.md
+docs/kigali_network.png
+requirements.txt
