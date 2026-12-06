@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmaziWatch Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ebeae7; --card:#ffffff; --ink:#141518; --muted:#8a8c92; --faint:#b9bbc0; --line:#eeeeeb; --soft:#f6f6f4;
+  --pill:#141518; --blue:#3d64e0; --red:#e5484d; --red-soft:#fdecec; --green:#1f9d63; --green-soft:#e6f5ed;
+  --amber:#a8701c; --amber-soft:#faf0dc;
+  --shadow:0 1px 1px rgba(0,0,0,.03),0 8px 24px rgba(20,22,30,.06),0 30px 70px rgba(20,22,30,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px}
+.card{width:min(620px,100%);background:var(--card);border-radius:30px;box-shadow:var(--shadow);overflow:hidden}
+
+/* header */
+.top{display:flex;align-items:center;gap:10px;padding:16px 20px 12px}
+.top .left{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:500;white-space:nowrap;font-size:13px}
+.top .left svg{width:16px;height:16px}
+.top .brand{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:600}
+.top .brand .drop{width:20px;height:20px;border-radius:6px;background:var(--blue);display:grid;place-items:center}
+.ib{width:30px;height:30px;border-radius:50%;border:0;background:var(--soft);display:grid;place-items:center;cursor:pointer;color:var(--ink);font:600 11px Inter,sans-serif}
+.ib:hover{background:#ecedf0}
+.ib svg{width:13px;height:13px}
+.ib.on{background:var(--pill);color:#fff}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.dot.live{background:var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,157,99,.45)}100%{box-shadow:0 0 0 8px rgba(31,157,99,0)}}
+
+/* map */
+.mapwrap{padding:0 20px;position:relative}
+canvas#map{width:100%;display:block;border-radius:20px;background:#0c0d11}
+.prog{height:2px;background:var(--line);margin:0 20px;border-radius:2px;overflow:hidden}
+.prog div{height:100%;width:0;background:var(--ink);transition:width .25s}
+
+/* stats */
+.stats{display:flex;gap:22px;padding:14px 20px;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:7px;color:var(--muted)}
+.stat svg{width:15px;height:15px;color:var(--muted)}
+.stat b{color:var(--ink);font-weight:600}
+
+/* alert sheet */
+.sheet{margin:0 12px;border-radius:20px;background:var(--soft);padding:14px 14px 12px;display:none;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+.sheet.show{display:block}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sheet .row1{display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--red-soft);color:var(--red);border-radius:999px;padding:3px 9px;font-weight:600;font-size:11.5px}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.sheet .when{margin-left:auto;color:var(--muted);font-size:12px}
+.sheet h2{margin:8px 0 2px;font-size:22px;letter-spacing:-.02em;font-weight:600}
+.confline{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12.5px}
+.bar{flex:1;height:5px;border-radius:5px;background:#e4e4e1;overflow:hidden}
+.bar div{height:100%;background:var(--red);border-radius:5px}
+.sparks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.spark{background:#fff;border-radius:12px;padding:8px 10px 6px}
+.spark .h{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.spark .h b{color:var(--ink);font-weight:600}
+.spark svg{width:100%;height:56px;display:block;margin-top:2px}
+.spark .d{font-weight:600;font-size:11.5px}
+.others{color:var(--muted);font-size:11.5px;margin-top:8px}
+.actions{display:flex;gap:8px;margin-top:10px;align-items:center}
+.pb{border:0;border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.pb.dark{background:var(--pill);color:#fff}
+.pb.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #e2e2df}
+.pb kbd{font:500 10.5px "JetBrains Mono",monospace;opacity:.55}
+.verdict{margin-top:10px;border-radius:12px;padding:9px 11px;font-size:13px}
+.verdict.ok{background:var(--green-soft);color:var(--green)}
+.verdict.bad{background:var(--amber-soft);color:var(--amber)}
+
+/* feed */
+.feed{position:relative;padding:8px 0 4px;height:196px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.feed .r{display:flex;align-items:center;gap:10px;padding:7px 22px;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.feed .r svg{width:15px;height:15px;flex:none;color:var(--ink)}
+.feed .r b{font-weight:600}
+.feed .r span{color:var(--muted)}
+.feed .r time{margin-left:auto;color:var(--faint);font-size:11px}
+
+/* results view */
+.results{display:none;padding:4px 20px 18px}
+.results.show{display:block}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--soft);border-radius:16px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.kpi span{color:var(--muted);font-size:12px}
+.kpi i{display:block;font-style:normal;color:var(--faint);font-size:11.5px;margin-top:2px}
+.bars{margin-top:14px}
+.bars h3{font-size:13px;margin:12px 0 6px;font-weight:600}
+.bars h3 small{color:var(--muted);font-weight:400}
+.b{display:grid;grid-template-columns:128px 1fr 40px;gap:8px;align-items:center;margin:5px 0;font-size:12.5px;color:#4a4c52}
+.track{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.fill{height:100%;width:0;border-radius:5px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.b .v{text-align:right;font-weight:600;color:var(--ink)}
+.why{margin-top:14px;color:#55575d;font-size:12.5px;background:var(--soft);border-radius:14px;padding:10px 12px}
+
+.foot{width:min(620px,100%);margin-top:14px;color:var(--muted);font-size:11.5px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.foot kbd{font:500 10.5px "JetBrains Mono",monospace;border:1px solid #d6d6d2;border-radius:4px;padding:0 4px;margin-right:3px;color:#6b6d73}
+
+/* story mode */
+.story{display:none;margin:0 12px 12px;background:#0c0d11;color:#fff;border-radius:18px;padding:12px 15px 11px;position:relative;overflow:hidden}
+.story.show{display:block;animation:up .4s cubic-bezier(.2,.8,.2,1)}
+.story .meta{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#9da3b4;margin-bottom:5px}
+.story .meta b{color:#fff;font-weight:600}
+.story .meta .n{background:rgba(255,255,255,.12);border-radius:999px;padding:1px 8px;color:#fff;font-weight:600}
+.story .txt{font-size:15px;line-height:1.42;font-weight:500;min-height:42px}
+.story .txt.fade{animation:cap .55s ease}
+@keyframes cap{from{opacity:0;transform:translateY(4px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+.story .segs{display:flex;gap:4px;margin-top:9px}
+.story .segs i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}
+.story .segs i b{display:block;height:100%;width:0;background:#fff}
+.pb{transition:transform .15s, box-shadow .2s}
+.pb.press{transform:scale(.93);box-shadow:0 0 0 5px rgba(61,100,224,.35)}
+body.storying .foot{visibility:hidden}
+body.storying .feed{display:none}
+body.storying .sheet{margin-bottom:12px}
+/* story on a wide screen: alert sheet beside the map, so map + analysis fit one frame */
+@media (min-width:980px){
+  body.storying .card{width:min(1120px,100%)}
+  body.storying #liveView{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+  body.storying .colR{padding:0 20px 16px 0}
+  body.storying .colR .sheet{margin:0}
+  body.storying .colR .feed{display:block;height:auto;max-height:420px}
+  body.storying .colR .sheet.show + .feed{display:none}
+  body.storying .results.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:28px;align-content:start}
+  body.storying .results > *{grid-column:1}
+  body.storying .results .bars{grid-column:2;grid-row:1 / span 3;margin-top:0}
+  body.storying .results .bars h3:first-child{margin-top:0}
+}
+@media (max-width:520px){.sparks{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.b{grid-template-columns:96px 1fr 36px}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="card">
+    <div class="top">
+      <div class="left"><span class="dot" id="live"></span><span id="status">Paused</span><span class="mono" style="color:var(--ink)" id="clock">—</span></div>
+      <div class="brand">
+        <button class="ib" id="play" title="Play / pause (space)"></button>
+        <button class="ib" id="next" title="Next alert (N)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5l9 7-9 7zM16 5h3v14h-3z"/></svg></button>
+        <button class="ib" id="speed" title="Speed">1×</button>
+        <button class="ib" id="truth" title="Show true bursts (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></button>
+        <button class="ib" id="storyBtn" title="Story mode (S)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16v14H4zM6 7v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zm10-8v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zM10 9v6l5-3z"/></svg></button>
+        <button class="ib" id="resBtn" title="Results"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 20h4V10H4zm6 0h4V4h-4zm6 0h4v-7h-4z"/></svg></button>
+        <span style="width:6px"></span>
+        <span class="drop"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><path d="M12 2s7 7.6 7 12.5A7 7 0 0 1 5 14.5C5 9.6 12 2 12 2z"/></svg></span>AmaziWatch
+      </div>
+    </div>
+
+    <div class="story" id="story"><div class="meta"><span class="n" id="stN">1/6</span><b id="stTitle"></b><span style="margin-left:auto" id="stHint">Esc to exit · ← → scenes</span></div><div class="txt" id="stTxt"></div><div class="segs" id="stSegs"></div></div>
+    <div id="liveView">
+      <div class="colL">
+      <div class="mapwrap"><canvas id="map"></canvas></div>
+      <div class="prog"><div id="prog"></div></div>
+      <div class="stats">
+        <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><b id="sHours">0</b> hours watched</div>
+        <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><b id="sAlerts">0</b> alerts</div>
+        <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><b id="sOn">0/4</b> zones supplied</div>
+        <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><b id="sRight">–</b> calls right</div>
+      </div>
+      </div>
+      <div class="colR">
+      <div class="sheet" id="sheet"></div>
+      <div class="feed" id="feed"></div>
+      </div>
+    </div>
+
+    <div class="results" id="results"></div>
+  </div>
+  <div class="foot">
+    <span id="note"></span>
+    <span><kbd>space</kbd>play <kbd>N</kbd>next alert <kbd>C</kbd>confirm <kbd>D</kbd>dismiss <kbd>T</kbd>true bursts <kbd>B</kbd>next burst <kbd>S</kbd>story <kbd>1–6</kbd>scene</span>
+  </div>
+</div>
+
+<script src="replay.js"></script>
+<script>
+(() => {
+const R = window.REPLAY, H = R.hours_data, Z = R.zones, HIST = R.history_hours;
+const $ = id => document.getElementById(id);
+const pct = v => Math.round(v * 100) + '%';
+const fmtT = s => { const d = new Date(s.replace(' ', 'T')); return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + ' ' + s.slice(11, 16); };
+$('note').textContent = 'Simulated Kigali-based network · replay of the model\'s saved outputs on unseen test days · feasibility, not validation on WASAC\'s live network';
+
+const ICON = {
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.2"><path d="M12 9v4m0 4h.01M10.3 3.9L2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
+  on: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
+  off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M4 4l16 16"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>',
+  no: '<svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  crew: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16V8h11v8M14 11h4l3 3v2h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
+};
+
+// ---------------- state
+const S = { i: 0, playing: false, speed: 1, acc: 0, decisions: {}, feed: [], truth: true, view: 'live' };
+const alertHours = H.map((h, i) => h.new ? i : -1).filter(i => i >= 0);
+const cur = () => H[Math.min(S.i, H.length - 1)];
+
+// ---------------- map geometry
+const cv = $('map'), ctx = cv.getContext('2d');
+const zn = R.nodes.filter(n => Z.includes(n.zone));
+const bx = [Math.min(...zn.map(n => n.x)) - .8, Math.max(...zn.map(n => n.x)) + .8];
+const by = [Math.min(...zn.map(n => n.y)) - .6, Math.max(...zn.map(n => n.y)) + 1.1];
+const byId = Object.fromEntries(R.nodes.map(n => [n.id, n]));
+let W = 0, Ht = 0, cell = 6, tiles = [], zoneC = {}, srcP = [0, 0], ripR = 80;
+function proj(x, y) {
+  const s = Math.min(W / (bx[1] - bx[0]), Ht / (by[1] - by[0]));
+  const ox = (W - s * (bx[1] - bx[0])) / 2, oy = (Ht - s * (by[1] - by[0])) / 2;
+  return [ox + (x - bx[0]) * s, Ht - (oy + (y - by[0]) * s)];
+}
+function hash(a, b) { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >> 13)) * 1274126177; return ((h ^ (h >> 16)) >>> 0) / 4294967295; }
+
+// dot palettes on the dark panel (halftone look of the reference)
+const BLUE = [[38, 62, 150], [52, 86, 196], [70, 110, 230], [104, 140, 245], [146, 174, 250], [196, 212, 255], [236, 242, 255]];
+const BLUE_W = [.1, .18, .22, .2, .15, .1, .05];
+const DRY = [[58, 61, 70], [70, 73, 83], [84, 88, 99], [100, 104, 116], [122, 126, 139]];
+const DRY_W = [.22, .28, .24, .16, .1];
+const LAND = [[26, 28, 34], [33, 35, 42], [40, 43, 52], [50, 54, 66]];
+const LAND_W = [.35, .3, .22, .13];
+const RED = [255, 84, 89], MINT = [150, 255, 214], WHITE = [255, 255, 255];
+const pick = (P, Wt, r) => { let a = 0; for (let k = 0; k < P.length; k++) { a += Wt[k]; if (r <= a) return P[k]; } return P[P.length - 1]; };
+const mixc = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const ease = t => t * t * (3 - 2 * t);
+
+// pipes, oriented away from the reservoirs so water dots flow outward
+const adj = {}; R.pipes.forEach(p => { (adj[p.a] ||= []).push(p.b); (adj[p.b] ||= []).push(p.a); });
+const depth = {}; const q = R.nodes.filter(n => n.kind !== 'junction').map(n => n.id); q.forEach(id => depth[id] = 0);
+while (q.length) { const a = q.shift(); for (const b of adj[a] || []) if (depth[b] === undefined) { depth[b] = depth[a] + 1; q.push(b); } }
+const pipes = R.pipes.map(p => (depth[p.a] ?? 99) <= (depth[p.b] ?? 99) ? { f: p.a, t: p.b, z: p.zone } : { f: p.b, t: p.a, z: p.zone });
+const drops = pipes.flatMap((p, k) => [0, .5].map(o => ({ k, t: (hash(k, 7) + o) % 1 })));
+// each zone's inlet = its node closest (in pipe steps) to a reservoir: fill waves start there
+const inletId = {}; for (const z of Z) { const ns = R.nodes.filter(n => n.zone === z); inletId[z] = ns.reduce((a, n) => (depth[n.id] ?? 99) < (depth[a.id] ?? 99) ? n : a).id; }
+
+function layout() {
+  if (!cv.clientWidth) return; // map hidden (results view): size it when it shows again
+  const dpr = window.devicePixelRatio || 1;
+  W = cv.clientWidth; Ht = Math.round(W * 0.74);
+  cv.style.height = Ht + 'px'; cv.width = W * dpr; cv.height = Ht * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  R.nodes.forEach(n => n.p = proj(n.x, n.y));
+  cell = Math.max(5, Math.round(W / 96)); ripR = cell * 15;
+  srcP = byId['R_Ntora'].p;
+  const cols = Math.ceil(W / cell), rows = Math.ceil(Ht / cell), reach = (cell * 7.5) ** 2, zr = (cell * 5.4) ** 2;
+  tiles = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const px = c * cell + cell / 2, py = r * cell + cell / 2;
+    const v = hash(c >> 1, r >> 1) < .3 ? hash(c >> 1, (r >> 1) + 999) : hash(c, r);
+    let bz = null, bd = 1e12, md = 1e12;
+    for (const n of R.nodes) {
+      const d = (n.p[0] - px) ** 2 + (n.p[1] - py) ** 2;
+      if (d < md) md = d;
+      if (Z.includes(n.zone) && d < bd) { bd = d; bz = n.zone; }
+    }
+    const edge = hash(c + 31, r + 17);
+    if (md > reach * (0.5 + edge * 0.9)) { if (edge < .04) tiles.push({ c, r, px, py, v, z: null, ds: 0, dz: 0 }); continue; }
+    const z = bz && bd < zr * (0.7 + edge * 0.6) ? bz : null;
+    tiles.push({ c, r, px, py, v, z, ds: Math.hypot(px - srcP[0], py - srcP[1]), dz: 0 });
+  }
+  // distance from the zone inlet, 0..1, drives the fill / drain waves
+  for (const z of Z) {
+    const ip = byId[inletId[z]].p, zt = tiles.filter(t => t.z === z);
+    const mx = Math.max(1, ...zt.map(t => Math.hypot(t.px - ip[0], t.py - ip[1])));
+    zt.forEach(t => t.dz = Math.hypot(t.px - ip[0], t.py - ip[1]) / mx);
+  }
+  zoneC = {};
+  for (const z of Z) { const ps = R.nodes.filter(n => n.zone === z).map(n => n.p); zoneC[z] = [ps.reduce((a, p) => a + p[0], 0) / ps.length, ps.reduce((a, p) => a + p[1], 0) / ps.length]; }
+  crews.forEach((k, j) => { if (!k.target) { k.x = srcP[0] + 26 + j * 4; k.y = srcP[1] - 26 - j * 26; } });
+}
+
+// ---------------- animation clocks (real time, ms), set when the replay hour changes
+const FX = {
+  zone: Object.fromEntries(Z.map(z => [z, { on: 0, at: -1e9 }])),   // fill / drain wave start
+  sweep: -1e9,                                                        // hour tick sweep
+  heal: [],                                                           // {x, y, at}
+  burstSeen: {},                                                      // event id -> first time shown (ripple phase)
+};
+function fxHour(prevH, h, now) {
+  for (const z of Z) {
+    const on = h.supply[z] ? 1 : 0;
+    if (!prevH) { FX.zone[z] = { on, at: -1e9 }; continue; }
+    if ((prevH.supply[z] ? 1 : 0) !== on) FX.zone[z] = { on, at: now };
+  }
+  FX.sweep = now;
+  for (const e of R.events) if (e.x != null && S.i >= e.h1 && S.i - 1 < e.h1 && h.supply[e.zone]) FX.heal.push({ id: e.id, at: now });
+}
+function levelOf(t, now) {                // how much water this dot has, 0..1
+  const st = FX.zone[t.z], delay = st.on ? t.dz * 1100 : (1 - t.dz) * 1100;
+  const u = ease(clamp01((now - st.at - delay) / 420));
+  return st.on ? u : 1 - u;
+}
+
+// crews (moving name pills, like the first reference)
+const crews = [{ name: 'Crew A', x: 0, y: 0, target: null, trail: [] }, { name: 'Crew B', x: 0, y: 0, target: null, trail: [] }];
+function dispatch(zone) {
+  const k = crews.find(c => !c.target) || crews[0];
+  const [tx, ty] = zoneC[zone];
+  k.target = { zone, x: tx - 34, y: ty + 30, until: alertEnd(S.i) }; k.trail = [[k.x, k.y]];
+  return k.name;
+}
+function alertEnd(i) { let e = i; while (e + 1 < H.length && H[e + 1].alert && H[e + 1].zone === H[i].zone) e++; return e + 3; }
+
+let last = performance.now();
+function activeBursts(h, now) {
+  const out = [];
+  for (const e of R.events) {
+    if (e.x == null || !(S.i + 1 > e.h0 && S.i < e.h1)) continue;
+    if (!(e.id in FX.burstSeen)) FX.burstSeen[e.id] = now;
+    const [x, y] = proj(e.x, e.y);
+    out.push({ e, x, y, wet: !!h.supply[e.zone], big: e.size === 'large', t0: FX.burstSeen[e.id] });
+  }
+  return out;
+}
+
+function draw(now) {
+  const dt = Math.min(64, now - last); last = now;
+  const h = cur(), az = h.alert ? h.zone : null, conf = h.alert ? h.conf : 0;
+  const pulse = (Math.sin(now / 300) + 1) / 2;
+  const bursts = S.truth ? activeBursts(h, now) : [];
+  FX.heal = FX.heal.filter(x => now - x.at < 1600);
+  const heals = FX.heal.map(x => { const e = R.events.find(e => e.id === x.id); const [px, py] = proj(e.x, e.y); return { x: px, y: py, u: (now - x.at) / 1600 }; });
+  const sweepU = (now - FX.sweep) / 650, sweepX = sweepU < 1 ? ease(sweepU) * (W + 40) - 20 : -1e9;
+
+  ctx.fillStyle = '#0c0d11'; ctx.fillRect(0, 0, W, Ht);
+  for (const t of tiles) {
+    let col, size;
+    const breathe = .82 + .18 * Math.sin(now / 620 - t.ds / 38 + t.v * .8);     // pressure wave rolling out from Ntora
+    if (!t.z) {
+      col = pick(LAND, LAND_W, t.v); size = cell * (.26 + .16 * t.v);
+    } else {
+      const lv = levelOf(t, now);
+      col = mixc(pick(DRY, DRY_W, t.v), pick(BLUE, BLUE_W, t.v), lv);
+      size = cell * (.46 + (.4 * breathe + .06 * t.v) * lv);
+      // fill / drain front: a bright rim where the water arrives or leaves
+      const st = FX.zone[t.z], age = now - st.at - (st.on ? t.dz * 1100 : (1 - t.dz) * 1100);
+      if (age > -60 && age < 260) { const k = 1 - Math.abs(age - 100) / 160; if (k > 0) { col = mixc(col, st.on ? WHITE : [120, 124, 134], k * .8); size = Math.max(size, cell * (.5 + .4 * k)); } }
+      // model alert: the zone glows red, stronger when the model is more confident
+      if (t.z === az && t.v > .25) col = mixc(col, RED, conf * .55 * (.45 + .55 * pulse));
+    }
+    // ground truth bursts: pressure drops around the hole (dots shrink, turn red) + ripple rings
+    for (const b of bursts) {
+      const d = Math.hypot(t.px - b.x, t.py - b.y), R0 = ripR * (b.big ? 1.25 : .9);
+      if (d > R0 * 1.05) continue;
+      if (b.wet) {
+        const core = clamp01(1 - d / (R0 * .45));
+        if (core > 0 && t.z) { size *= 1 - .55 * core; col = mixc(col, RED, .75 * core); }
+        for (let w = 0; w < 2; w++) {
+          const ph = (((now - b.t0) / 1500) + w * .5) % 1, rr = ph * R0, k = 1 - Math.abs(d - rr) / (cell * 1.6);
+          if (k > 0) { col = mixc(col, mixc(RED, WHITE, .25), k * (1 - ph) * .9); size = Math.max(size, cell * (.45 + .45 * k * (1 - ph))); }
+        }
+      } else {
+        const ph = ((now - b.t0) / 2600) % 1, rr = ph * R0 * .8, k = 1 - Math.abs(d - rr) / (cell * 1.4);
+        if (k > 0) col = mixc(col, [150, 152, 160], k * (1 - ph) * .7);
+      }
+    }
+    // repaired: dots heal back in a ring closing on the burst point
+    for (const hl of heals) {
+      const d = Math.hypot(t.px - hl.x, t.py - hl.y), rr = (1 - ease(hl.u)) * ripR, k = 1 - Math.abs(d - rr) / (cell * 2.2);
+      if (k > 0) { col = mixc(col, MINT, k * .85 * (1 - hl.u * .5)); size = Math.max(size, cell * .8 * k); }
+    }
+    // hour tick: a soft light sweep left to right
+    if (sweepX > -1e8) { const k = 1 - Math.abs(t.px - sweepX) / (cell * 4); if (k > 0) col = mixc(col, WHITE, k * .22); }
+    const s = Math.max(1, Math.min(cell - 1, size));
+    ctx.fillStyle = `rgb(${col[0] | 0},${col[1] | 0},${col[2] | 0})`;
+    ctx.fillRect(t.px - s / 2, t.py - s / 2, s, s);
+  }
+  // faint pipes
+  ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 1;
+  ctx.beginPath(); for (const p of pipes) { ctx.moveTo(...byId[p.f].p); ctx.lineTo(...byId[p.t].p); } ctx.stroke();
+  // water dots travelling along the pipes (only where there is water)
+  ctx.save(); ctx.shadowColor = 'rgba(140,170,255,.9)'; ctx.shadowBlur = 6;
+  for (const d of drops) {
+    const p = pipes[d.k], on = Z.includes(p.z) ? (FX.zone[p.z].on ? clamp01((now - FX.zone[p.z].at) / 900) : 1 - clamp01((now - FX.zone[p.z].at) / 500)) : 1;
+    d.t = (d.t + dt * .00034 * (.6 + hash(d.k, 3))) % 1;
+    if (on < .05) continue;
+    const A = byId[p.f].p, B = byId[p.t].p;
+    ctx.fillStyle = `rgba(190,208,255,${.95 * on})`; ctx.beginPath(); ctx.arc(A[0] + (B[0] - A[0]) * d.t, A[1] + (B[1] - A[1]) * d.t, 1.4, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+  // reservoirs
+  for (const n of R.nodes) if (n.kind !== 'junction' && n.p[0] > -10 && n.p[0] < W + 10) {
+    ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.2; ctx.fillStyle = '#0c0d11';
+    ctx.beginPath(); ctx.roundRect(n.p[0] - 6, n.p[1] - 6, 12, 12, 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(120,150,255,.9)'; ctx.fillRect(n.p[0] - 3.5, n.p[1] - .5, 7, 4);
+  }
+  // sensors: blink softly when they carry the alert
+  for (const s of R.sensors) {
+    const [x, y] = proj(s.x, s.y), hot = s.zone === az;
+    ctx.fillStyle = hot ? `rgba(255,84,89,${.6 + .4 * pulse})` : 'rgba(225,228,236,.85)';
+    ctx.beginPath(); ctx.arc(x, y, s.kind === 'flow' ? 2.8 : 2.1, 0, 7); ctx.fill();
+  }
+  // labels for true bursts
+  for (const b of bursts) {
+    ctx.font = '600 10.5px Inter, system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const lbl = b.wet ? 'burst · ' + b.e.size : 'burst · no water, invisible';
+    ctx.fillStyle = b.wet ? '#ff8f92' : '#9a9da6'; ctx.fillText(lbl, b.x + 12, b.y + 12);
+  }
+  // alert ripple around the zone
+  if (az) for (let w = 0; w < 2; w++) {
+    const ph = ((now / 1600) + w * .5) % 1;
+    ctx.strokeStyle = `rgba(255,84,89,${(1 - ph) * .7 * (.4 + conf)})`; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(...zoneC[az], 10 + ph * 46, 0, 7); ctx.stroke();
+  }
+  for (const z of Z) { const [x, y] = zoneC[z]; pill(x, y, z, z === az ? 'alert' : 'zone', !h.supply[z]); }
+  // crews
+  for (const k of crews) {
+    let tx, ty;
+    if (k.target && S.i > k.target.until) { k.target = null; k.trail = [[k.x, k.y]]; }
+    if (k.target) { tx = k.target.x; ty = k.target.y; } else { const j = crews.indexOf(k); tx = srcP[0] + 26 + j * 4; ty = srcP[1] - 26 - j * 26; }
+    const dx = tx - k.x, dy = ty - k.y, dist = Math.hypot(dx, dy), step = Math.min(dist, dt * .09);
+    if (dist > .5) { k.x += dx / dist * step; k.y += dy / dist * step; const lt = k.trail[k.trail.length - 1]; if (!lt || Math.hypot(lt[0] - k.x, lt[1] - k.y) > 6) k.trail.push([k.x, k.y]); }
+    else if (!k.target) k.trail = [];
+    if (k.trail.length > 1) { ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.setLineDash([3, 4]); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(...k.trail[0]); k.trail.forEach(p => ctx.lineTo(...p)); ctx.lineTo(k.x, k.y); ctx.stroke(); ctx.setLineDash([]); }
+    pill(k.x, k.y, k.name, 'crew', false);
+  }
+}
+// kind: 'crew' = white moving pill with a dot; 'zone' = glass label; 'alert' = red label
+function pill(x, y, text, kind, dim) {
+  ctx.font = '600 11px Inter, system-ui, sans-serif';
+  const w = ctx.measureText(text).width + 14, hh = 19;
+  ctx.globalAlpha = dim ? .55 : 1; ctx.textBaseline = 'middle';
+  if (kind === 'crew') {
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#0c0d11'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(x, y, 4.2, 0, 7); ctx.fill(); ctx.stroke();
+    const px = x + 8, py = y - hh / 2 - 8;
+    ctx.beginPath(); ctx.roundRect(px, py, w, hh, 9.5); ctx.fill();
+    ctx.fillStyle = '#0c0d11'; ctx.textAlign = 'left'; ctx.fillText(text, px + 7, py + hh / 2 + .5);
+  } else {
+    const px = x - w / 2, py = y - hh / 2;
+    ctx.fillStyle = kind === 'alert' ? '#e5484d' : 'rgba(18,19,24,.72)';
+    ctx.strokeStyle = kind === 'alert' ? '#e5484d' : 'rgba(255,255,255,.28)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(px, py, w, hh, 9.5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(text, x, y + .5);
+  }
+  ctx.globalAlpha = 1;
+}
+
+// ---------------- alert sheet
+function series(sensor, i, n = 12) { const s = R.series[sensor], e = i + HIST, a = Math.max(0, e - n + 1); return { r: s.r.slice(a, e + 1), n: s.n.slice(a, e + 1) }; }
+function pickSensors(zone, i) {
+  const k = i + HIST, out = {};
+  for (const kind of ['flow', 'pressure']) {
+    let best = null, bd = -1;
+    for (const s of R.sensors) if (s.zone === zone && s.kind === kind) {
+      const r = R.series[s.id].r[k], n = R.series[s.id].n[k]; if (r == null || n == null) continue;
+      const d = Math.abs(r - n) / Math.max(Math.abs(n), kind === 'flow' ? 5 : 10);
+      if (d > bd) { bd = d; best = s.id; }
+    }
+    if (best) out[kind] = best;
+  }
+  return out;
+}
+function spark(sensor, i, kind) {
+  const { r, n } = series(sensor, i), vals = [...r, ...n].filter(v => v != null);
+  const lo = Math.min(...vals), hi = Math.max(...vals), sp = (hi - lo) || 1, w = 260, h = 56, p = 4;
+  const X = j => p + j * (w - 2 * p) / (r.length - 1), Y = v => h - p - (v - lo) / sp * (h - 2 * p);
+  const path = a => a.map((v, j) => v == null ? '' : `${j && a[j - 1] != null ? 'L' : 'M'}${X(j).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+  const last = r[r.length - 1], d = last - n[n.length - 1], unit = kind === 'flow' ? 'm³/h' : 'm';
+  const bad = kind === 'flow' ? d > 0 : d < 0;
+  return `<div class="spark"><div class="h"><span><b>${kind === 'flow' ? 'Flow' : 'Pressure'}</b> ${sensor}</span><span class="d" style="color:${bad ? 'var(--red)' : 'var(--muted)'}">${d > 0 ? '+' : ''}${d.toFixed(1)} ${unit}</span></div>
+    <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${path(r)}" fill="none" stroke="#141518" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+    <path d="${path(n)}" fill="none" stroke="#9fa1a7" stroke-width="1.4" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+    <circle cx="${X(r.length - 1)}" cy="${Y(last)}" r="2.6" fill="${bad ? '#e5484d' : '#141518'}"/></svg>
+    <div class="h"><span>12 h</span><span>━ reading ┄ normal</span><span>now</span></div></div>`;
+}
+function alertStart(i) { let a = i; while (a > 0 && H[a - 1].alert && H[a - 1].zone === H[i].zone) a--; return a; }
+function renderSheet() {
+  const h = cur(), el = $('sheet');
+  if (!h.alert) { el.className = 'sheet'; el.dataset.k = ''; return; }
+  const a = alertStart(S.i), dec = S.decisions[a], row = H[a], key = S.i + '|' + (dec || '');
+  if (el.dataset.k === key) return; el.dataset.k = key;
+  const sens = pickSensors(h.zone, S.i), real = row.truth.includes(row.zone), right = dec && ((dec.d === 'confirm') === real);
+  const others = Object.entries(h.probs).filter(([k, v]) => k !== h.zone && v >= .05).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${k === 'none' ? 'no burst' : k} ${pct(v)}`).join(' · ');
+  el.className = 'sheet show';
+  el.innerHTML = `<div class="row1"><span class="chip">Possible burst</span><span class="when">raised ${fmtT(row.t)}${S.i > a ? ` · ${S.i - a + 1} h` : ' · now'}</span></div>
+    <h2>${h.zone}</h2>
+    <div class="confline">Confidence <div class="bar"><div style="width:${pct(h.conf)}"></div></div><b style="color:var(--ink)">${pct(h.conf)}</b></div>
+    <div class="sparks">${sens.flow ? spark(sens.flow, S.i, 'flow') : ''}${sens.pressure ? spark(sens.pressure, S.i, 'pressure') : ''}</div>
+    ${others ? `<div class="others">Also considered: ${others}</div>` : ''}
+    ${dec ? `<div class="verdict ${right ? 'ok' : 'bad'}">${dec.d === 'confirm' ? `Confirmed · ${dec.crew} sent` : 'Dismissed'} · <b>${right ? 'correct' : 'wrong'}</b>: ${real ? 'real burst in ' + row.zone : 'no burst in ' + row.zone + ' (false alarm)'}</div>`
+      : `<div class="actions"><button class="pb dark" id="bC">Confirm &amp; send crew <kbd>C</kbd></button><button class="pb ghost" id="bD">Dismiss <kbd>D</kbd></button></div>`}`;
+  if (!dec) { $('bC').onclick = () => decide('confirm'); $('bD').onclick = () => decide('dismiss'); }
+}
+function decide(d) {
+  const h = cur(); if (!h.alert) return;
+  const a = alertStart(S.i); if (S.decisions[a]) return;
+  const real = H[a].truth.includes(H[a].zone), right = (d === 'confirm') === real;
+  const crew = d === 'confirm' ? dispatch(H[a].zone) : null;
+  S.decisions[a] = { d, crew };
+  feed(d === 'confirm' ? 'crew' : (right ? 'ok' : 'no'), d === 'confirm' ? crew : 'Technician',
+       d === 'confirm' ? `heading to ${H[a].zone}` : `dismissed ${H[a].zone}`, cur().t);
+  feed(right ? 'ok' : 'no', right ? 'Correct' : 'Wrong', real ? `real burst in ${H[a].zone}` : `no burst in ${H[a].zone}`, cur().t);
+  update();
+}
+
+// ---------------- feed
+function feed(icon, who, what, t) {
+  S.feed.unshift({ icon, who, what, t });
+  $('feed').innerHTML = S.feed.slice(0, 12).map(f => `<div class="r">${ICON[f.icon]}<div><b>${f.who}</b> <span>${f.what}</span></div><time class="mono">${f.t.slice(8, 10)}/${f.t.slice(5, 7)} ${f.t.slice(11, 16)}</time></div>`).join('');
+}
+function logHour(i) {
+  const h = H[i], p = H[i - 1];
+  for (const z of Z) if (p ? p.supply[z] !== h.supply[z] : !h.supply[z])
+    feed(h.supply[z] ? 'on' : 'off', z, h.supply[z] ? 'supply on' : 'supply off · rationing', h.t);
+  if (h.new) feed('warn', h.zone, `possible burst · ${pct(h.conf)}`, h.t);
+}
+
+// ---------------- frame
+function update() {
+  const h = cur();
+  $('clock').textContent = fmtT(h.t);
+  $('prog').style.width = ((S.i + 1) / H.length * 100) + '%';
+  $('sHours').textContent = S.i + 1;
+  $('sAlerts').textContent = alertHours.filter(a => a <= S.i).length;
+  $('sOn').textContent = Z.filter(z => h.supply[z]).length + '/4';
+  const ds = Object.entries(S.decisions), right = ds.filter(([a, v]) => (v.d === 'confirm') === H[a].truth.includes(H[a].zone)).length;
+  $('sRight').textContent = ds.length ? `${right}/${ds.length}` : '–';
+  $('play').innerHTML = S.playing ? ICON.pause : ICON.play;
+  $('play').classList.toggle('on', S.playing);
+  $('live').className = 'dot' + (S.playing ? ' live' : '');
+  $('status').textContent = S.story ? 'Story' : S.playing ? 'Live replay' : (needs(S.i) ? 'Your call' : S.i >= H.length - 1 ? 'End' : 'Paused');
+  renderSheet();
+}
+const needs = i => H[i].new && !S.decisions[i];
+function goto(i) { const now = performance.now(); while (S.i < i) { S.i++; fxHour(H[S.i - 1], H[S.i], now); logHour(S.i); } update(); }
+let prev = 0;
+function tick(now) {
+  if (S.playing) {
+    S.acc += (now - (prev || now)) / 1000 * S.speed;
+    while (S.acc >= 1 && S.playing) {
+      S.acc -= 1;
+      if (S.i >= H.length - 1) { S.playing = false; break; }
+      goto(S.i + 1);
+      if (S.stopAt != null && S.i >= S.stopAt) { S.playing = false; S.stopAt = null; S.acc = 0; break; }
+      if (!S.story && needs(S.i)) { S.playing = false; S.acc = 0; }
+    }
+    update();
+  }
+  prev = now;
+  if (S.story) storyTick(now);
+  if (S.view === 'live') draw(now);
+  requestAnimationFrame(tick);
+}
+
+// ---------------- results
+function renderResults() {
+  const M = (m, c) => R.metrics.find(r => r.model === m && r.condition === c) || {};
+  const rf = c => M('Random Forest', c), th = c => M('Fixed threshold', c);
+  const models = ['Fixed threshold', 'Logistic regression', 'Decision tree', 'Random Forest'];
+  const col = m => m === 'Random Forest' ? '#141518' : m === 'Fixed threshold' ? '#cfcfcb' : '#b8c8f5';
+  const bars = (title, sub, cond, key, max, f) => `<h3>${title} <small>${sub}</small></h3>` + models.map(m => {
+    const v = M(m, cond)[key] ?? 0; return `<div class="b"><span>${m}</span><div class="track"><div class="fill" data-w="${Math.min(100, v / max * 100)}" style="background:${col(m)}"></div></div><span class="v">${f(v)}</span></div>`; }).join('');
+  $('results').innerHTML = `<div class="kpis">
+      <div class="kpi"><b>${rf('A_steady').f1.toFixed(2)}</b><span>F1, steady supply</span><i>threshold alarm ${th('A_steady').f1.toFixed(2)}</i></div>
+      <div class="kpi"><b>${rf('A_rationing').f1.toFixed(2)} / ${rf('A_rationing_visible').f1.toFixed(2)}</b><span>F1 rationing: all bursts / zone had water</span><i>threshold ${th('A_rationing').f1.toFixed(2)} / ${th('A_rationing_visible').f1.toFixed(2)}</i></div>
+      <div class="kpi"><b>${rf('A_rationing').false_alarms_per_day.toFixed(1)}</b><span>false-alarm hours / day (rationing)</span><i>threshold alarm ${th('A_rationing').false_alarms_per_day.toFixed(1)}</i></div>
+      <div class="kpi"><b>${(rf('A_steady').zone_accuracy * 100).toFixed(1)}%</b><span>right zone when it alerts</span><i>threshold alarm ${(th('A_steady').zone_accuracy * 100).toFixed(1)}%</i></div>
+    </div>
+    <div class="bars">
+      ${bars('F1 · steady supply', 'higher is better', 'A_steady', 'f1', 1, v => v.toFixed(2))}
+      ${bars('F1 · rationing, zone had water', 'higher is better', 'A_rationing_visible', 'f1', 1, v => v.toFixed(2))}
+      ${bars('False alarms · rationing', 'hours per day · lower is better', 'A_rationing', 'false_alarms_per_day', 8, v => v.toFixed(1))}
+    </div>
+    <div class="why"><b>Why two rationing numbers?</b> About 37% of rationing bursts happen while their zone has no water, so no sensor can see them. Press <b>T</b> in the replay to see one in Kagugu/Fawe on Thursday evening.</div>
+    <div style="color:var(--faint);font-size:11.5px;margin-top:10px">Random Forest, 200 unseen test days, 155 bursts.</div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%')));
+}
+function setView(v) {
+  S.view = v; $('liveView').style.display = v === 'live' ? '' : 'none';
+  $('results').className = 'results' + (v === 'results' ? ' show' : ''); $('resBtn').classList.toggle('on', v === 'results');
+  if (v === 'results') { S.playing = false; update(); renderResults(); }
+  if (v === 'live' && cv.clientWidth !== W) layout();
+}
+
+// ---------------- story mode: 6 scripted scenes, ~1:38 in total
+// Every scene starts from its own state, so each can be recorded on its own (keys 1-6) or all in a row (S).
+// All moments come from the replay data; the numbers quoted match eval/outputs/table_main.csv.
+function setTo(i, dec = {}) {
+  if (S.view !== 'live') setView('live');
+  S.playing = false; S.stopAt = null; S.acc = 0; S.decisions = {}; S.feed = []; $('feed').innerHTML = '';
+  FX.heal = []; FX.burstSeen = {}; FX.sweep = -1e9;
+  crews.forEach((k, j) => { k.target = null; k.trail = []; k.x = srcP[0] + 26 + j * 4; k.y = srcP[1] - 26 - j * 26; });
+  S.i = 0; logHour(0); for (let k = 1; k <= i; k++) { S.i = k; logHour(k); }
+  for (const [a, d] of Object.entries(dec)) S.decisions[a] = { d, crew: d === 'confirm' ? 'Crew A' : null };
+  for (const z of Z) FX.zone[z] = { on: H[i].supply[z] ? 1 : 0, at: -1e9 };
+  if (!S.truth) $('truth').click();
+  $('sheet').dataset.k = ''; update();
+}
+function playTo(i, speed) { S.stopAt = i; S.speed = speed; S.acc = 0; S.playing = true; update(); }
+function press(kind) { const b = $(kind === 'confirm' ? 'bC' : 'bD'); if (b) b.classList.add('press'); setTimeout(() => decide(kind), 420); }
+function cap(text) { const t = $('stTxt'); t.textContent = text; t.classList.remove('fade'); void t.offsetWidth; t.classList.add('fade'); }
+
+const SCENES = [
+  { title: 'Rationing', dur: 16, steps: [
+    [0, () => { setTo(0); for (const z of Z) FX.zone[z] = { on: 1, at: -1e9 }; cap('Kigali rations water. Every day, zones are switched on and off by schedule.'); }],
+    [1.2, now => { for (const z of Z) if (!H[0].supply[z]) FX.zone[z] = { on: 0, at: now }; }],
+    [6.5, () => { cap('To a simple alarm, every switch looks like a burst. AmaziWatch learned what normal looks like, with or without water, so it stays quiet.'); playTo(9, 1.7); }],
+  ]},
+  { title: 'A false alarm', dur: 14, steps: [
+    [0, () => { setTo(9); cap('Thursday 11:00. A weak alert in Nyarutarama: 50% confident, and the readings match normal.'); }],
+    [0.6, () => playTo(10, 1)],
+    [7.5, () => press('dismiss')],
+    [8.1, () => cap('The technician dismisses it, and is right. AmaziWatch advises; a person always makes the call.')],
+  ]},
+  { title: 'The invisible burst', dur: 16, steps: [
+    [0, () => { setTo(19, { 10: 'dismiss' }); cap('Thursday 20:00. A pipe bursts in Kagugu/Fawe, but the zone is rationed. No water: no flow, no pressure, nothing for any sensor to see.'); }],
+    [0.6, () => playTo(20, 1)],
+    [8.5, () => { cap('About 37% of bursts under rationing happen like this, so we report results with and without them.'); playTo(41, 3.2); }],
+  ]},
+  { title: 'Water returns', dur: 24, steps: [
+    [0, () => { setTo(46, { 10: 'dismiss' }); cap('Saturday, midnight. Water returns to Kagugu/Fawe, and the hidden burst finally shows itself.'); }],
+    [0.6, () => playTo(48, .9)],
+    [6, () => cap('Within the hour, AmaziWatch flags Kagugu/Fawe: 71% confident, inflow 26.6 m³/h above normal.')],
+    [12, () => press('confirm')],
+    [12.6, () => cap('Confirmed. Crew A is dispatched to the zone.')],
+    [16.5, () => playTo(52, 1.3)],
+    [19.8, () => cap('04:00. The burst is repaired and the zone settles back to normal.')],
+  ]},
+  { title: 'The big one', dur: 14, steps: [
+    [0, () => { setTo(64, { 10: 'dismiss', 48: 'confirm' }); cap('Saturday 18:00. A large burst in Gacuriro.'); }],
+    [0.6, () => playTo(65, 1)],
+    [3, () => cap('Inflow up 60.8 m³/h, pressure down 12.7 m. 87% confident, and the right zone.')],
+    [9, () => press('confirm')],
+    [9.6, () => cap('Confirmed in seconds. A crew is on its way.')],
+  ]},
+  { title: 'The results', dur: 14, steps: [
+    [0, () => { S.playing = false; setView('results'); cap('Over 200 unseen test days: F1 0.79 against 0.33 for a simple alarm, and 0.6 false-alarm hours a day instead of 7.3 under rationing.'); }],
+    [5.5, () => cap('Under rationing: F1 0.48 on all bursts, 0.73 when the burst\'s zone had water.')],
+    [9.5, () => cap('Built on JICA\'s Kigali network survey and WASAC\'s real rationing schedules. Simulated, so this shows feasibility. Next step: live sensors.')],
+  ]},
+];
+$('stSegs').innerHTML = SCENES.map(() => '<i><b></b></i>').join('');
+
+function startScene(k, all) {
+  if (k < 0 || k >= SCENES.length) return;
+  S.story = { k, all, t0: performance.now(), fired: new Set(), done: false };
+  document.body.classList.add('storying'); layout();
+  $('story').className = 'story show';
+  $('stHint').textContent = 'Esc to exit · ← → scenes';
+  $('stN').textContent = `${k + 1}/${SCENES.length}`; $('stTitle').textContent = SCENES[k].title;
+  [...$('stSegs').children].forEach((el, j) => el.firstChild.style.width = j < k ? '100%' : '0');
+  storyTick(S.story.t0);
+}
+function endStory() {
+  S.story = null; S.stopAt = null; document.body.classList.remove('storying'); $('story').className = 'story'; layout();
+}
+function storyTick(now) {
+  const st = S.story; if (!st || st.done) return;
+  const sc = SCENES[st.k], el = (now - st.t0) / 1000;
+  sc.steps.forEach(([at, fn], j) => { if (!st.fired.has(j) && el >= at) { st.fired.add(j); fn(now); } });
+  $('stSegs').children[st.k].firstChild.style.width = Math.min(100, el / sc.dur * 100) + '%';
+  if (el >= sc.dur) {
+    if (st.all && st.k < SCENES.length - 1) startScene(st.k + 1, true);
+    else { st.done = true; $('stHint').textContent = 'End · Esc to exit'; }
+  }
+}
+
+// ---------------- controls
+const SPEEDS = [1, 2, 4, 8];
+$('play').onclick = () => { if (S.view !== 'live') setView('live'); if (needs(S.i)) { $('sheet').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.02)' }, { transform: 'scale(1)' }], { duration: 280 }); return; } S.playing = !S.playing; update(); };
+$('next').onclick = () => { const n = alertHours.find(a => a > S.i); if (n !== undefined) { S.playing = false; goto(n); } };
+$('speed').onclick = () => { S.speed = SPEEDS[(SPEEDS.indexOf(S.speed) + 1) % SPEEDS.length]; $('speed').textContent = S.speed + '×'; };
+$('truth').onclick = () => { S.truth = !S.truth; $('truth').classList.toggle('on', S.truth); };
+$('resBtn').onclick = () => setView(S.view === 'results' ? 'live' : 'results');
+function nextTrue() { const e = R.events.filter(e => e.x != null).map(e => Math.max(0, Math.floor(e.h0))).find(h => h > S.i); if (e !== undefined) { S.playing = false; goto(Math.min(e, H.length - 1)); } }
+$('storyBtn').onclick = () => S.story ? endStory() : startScene(0, true);
+document.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (k === 's') { startScene(0, true); return; }
+  if (/^[1-6]$/.test(k)) { startScene(+k - 1, false); return; }
+  if (e.key === 'Escape') { endStory(); return; }
+  if (S.story && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { startScene(S.story.k + (e.key === 'ArrowRight' ? 1 : -1), S.story.all); return; }
+  if (e.code === 'Space') { e.preventDefault(); $('play').click(); }
+  else if (k === 'n') $('next').click();
+  else if (k === 'c') decide('confirm');
+  else if (k === 'd') decide('dismiss');
+  else if (k === 't') $('truth').click();
+  else if (k === 'b') { if (!S.truth) $('truth').click(); nextTrue(); }
+  else if (k === 'r') setView(S.view === 'results' ? 'live' : 'results');
+});
+
+layout(); window.addEventListener('resize', layout);
+fxHour(null, H[0], 0); logHour(0); update(); $('truth').classList.add('on');
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

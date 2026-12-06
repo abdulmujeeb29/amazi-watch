@@ -7,8 +7,53 @@ saying **which zone** it is in and **how confident** it is. The hard part in Kig
 are switched on and off on a schedule, and a simple alarm mistakes those switch-overs for bursts.
 A technician confirms or dismisses every alert. Nothing is shut off automatically.
 
-> All results come from a **simulated, Kigali-based network**, not WASAC's live network. They show
-> **feasibility under Kigali-like conditions**. They are not a validation on the real system.
+> **What is real and what is generated.** We rebuilt North-Central Kigali's real water network from JICA's
+> 2022 pipe survey and ran it with WASAC's real rationing schedules and leak records. Kigali has no public
+> burst-sensor data, so the sensor readings and the bursts are generated on that network. The results show
+> **feasibility on Kigali's real network**; testing on WASAC's live meters is the next step.
+
+---
+
+## How it works
+
+**The problem.** When a tap runs dry in Kigali, is it rationing or a burst? A simple alarm mistakes every
+on/off switch for a burst, and a burst in a dry zone leaves no signal at all.
+
+**The pipeline**
+
+```
+JICA pipe map + WASAC schedules -> hydraulic model -> sensor readings (every 15 min)
+  -> hourly features (each reading vs its normal) -> Random Forest -> alert (zone + confidence)
+  -> engineer confirms or dismisses -> crew sent
+```
+
+1. **Network.** North-Central Kigali (Ntora–Remera system) rebuilt from JICA's survey: reservoirs, trunk
+   mains, 24 blocks, 22 flow-meter spots, in 4 zones. It matches JICA's published pressures within 0.2–0.8 bar.
+2. **Supply and bursts.** Zones are switched on and off by WASAC's real rationing schedules. Small and large
+   bursts are added at random pipes, with the burst mix set from WASAC's leak records.
+3. **Hourly features.** Every hour, each meter's flow and pressure is compared with what is normal for that
+   hour and supply state (water on or off), with the previous hour, with neighbouring meters and with the
+   zone average. The rationing schedule is an input too.
+4. **Model.** A Random Forest (200 trees, balanced classes) gives one answer per hour: "no burst" or one of
+   the 4 zones, with a confidence.
+5. **Alert.** If it is at least 50% sure, the dashboard raises an alert with the zone, the confidence and the
+   readings vs normal behind it. An engineer confirms (a crew is sent) or dismisses. Nothing is shut off
+   automatically: **AmaziWatch advises, the engineer decides.**
+
+## How we evaluated it
+
+- **Split by time:** 120 training days, 30 validation days, 200 test days. Settings are picked on validation
+  days only; the test days are used once.
+- **Four models:** the fixed pressure-drop threshold used today (baseline), logistic regression, a decision
+  tree and the Random Forest.
+- **Three conditions:** steady supply; rationing, all bursts; rationing, only bursts whose zone had water.
+  155 bursts in the test days.
+- **Main metric: F1 per hour.** A detector fails two ways: false alarms (crews sent for nothing) and missed
+  bursts (water keeps leaking). F1 is high only when both are low. Plain accuracy would mislead, because
+  most hours have no burst.
+- **Also measured:** false-alarm hours per day, right-zone rate, bursts caught at least once, time to detect,
+  pipe locations never seen in training, small vs large leaks, and a second rationing week never seen in
+  training (dataset B).
 
 ---
 
@@ -20,8 +65,8 @@ A technician confirms or dismisses every alert. Nothing is shut off automaticall
 | 2. Network | A simplified Ntora–Remera network in WNTR (EPANET), built from the JICA North-Central Kigali survey (2022). It has 4 zones (Gisozi, Kagugu/Fawe, Gacuriro, Nyarutarama), real elevations and pipe sizes, pressure-dependent demand, and sensors at JICA's planned meter spots. Checked against JICA's own pressures and flows. | `sim/build_kigali_network.py`, `docs/kigali_network.md` |
 | 3. Simulation | Months of 15-minute sensor readings, with zones switched on and off by WASAC's rationing schedules, small and large bursts, background leakage and sensor noise. Dataset A: 350 days (train / validation / test). Dataset B: a different rationing week, used for testing only. 15 burst locations never appear in training. | `sim/run_kigali_sim.py`, `docs/kigali_simulation.md` |
 | 4. AI + metrics | 1-hour windows with features (averages, drops, change from normal, differences between neighbouring sensors). Split by whole days in time order, with an automatic leakage check. Four models: fixed-threshold alarm (the old way), logistic regression, decision tree and **Random Forest** (our model). | `features/`, `ml/`, `eval/outputs/` |
-| 5. Demo | A simple Streamlit app. It replays test days, raises alerts with zone, confidence and the sensor readings behind them, and lets the technician Confirm or Dismiss, keeping a tally. | `demo/app.py` |
-| 6. Report material | A results summary, a slide outline and a response to the midterm feedback. | `docs/` |
+| 5. Demo | Replays the model's saved predictions over a rationing week from the test days: the zone map, alerts with zone, confidence and the readings behind them, and Confirm / Dismiss with a crew sent. It shows a weak alert correctly dismissed, a burst hidden while its zone is dry and caught when water returns, and a big burst located in the right zone. | `demo/` |
+| 6. Presentation | Final slides, the demo video, a fact sheet with every number we quote, a results summary and a response to the midterm feedback. | `slides/`, `docs/` |
 
 ---
 
@@ -31,7 +76,7 @@ Test days only: 200 days in dataset A, with 155 bursts.
 
 | Model | Supply | F1 | False-alarm hours / day | Right zone | Median hours to detect |
 |---|---|---|---|---|---|
-| **Random Forest** | Steady | **0.79** | **0.86** | **91%** | 0.9 |
+| **Random Forest** | Steady | **0.79** | **0.86** | **91.5%** | 0.9 |
 | **Random Forest** | Rationing (all bursts) | 0.48 | **0.58** | 89% | 1.1 |
 | **Random Forest** | Rationing (only bursts whose zone had water) | **0.73** | 0.58 | 94% | 1.2 |
 | Fixed threshold | Steady | 0.33 | 6.31 | 34% | 0.9 |
@@ -76,6 +121,7 @@ bash orchestrator/steps/03.sh   # simulation: slow (~45 min), runs once, then re
 bash orchestrator/steps/04.sh   # features, splits, 4 models, metrics -> eval/outputs/
 
 .venv/bin/streamlit run demo/app.py   # the demo
+open demo/web/index.html             # the demo, replay view (press S for the guided story)
 ```
 
 The big simulated readings and feature tables are not in Git, so on a fresh clone you run steps 1–4 once
@@ -98,8 +144,9 @@ features/         1-hour windows, labels, split leakage check
 ml/               train the 4 models, metrics, predict helper for the demo
 models/           saved Random Forest
 eval/outputs/     metrics.csv, tables (.md/.csv), figures
-demo/             Streamlit app
-docs/             network + simulation notes, results summary, slides outline, response to evaluator
+demo/             the demo
+slides/           final presentation
+docs/             network + simulation notes, results summary, fact sheet, response to evaluator
 orchestrator/     step scripts, checks, reviewer prompt
 ```
 
@@ -107,7 +154,7 @@ orchestrator/     step scripts, checks, reviewer prompt
 
 ## Limitations
 
-- **Simulated:** the network is simplified and traced by hand from JICA maps, so lengths and some tank levels are estimates (marked "approx" or "assumed").
+- **Generated readings:** readings come from the rebuilt network, not live sensors. The network is simplified and traced by hand from JICA maps, so lengths and some tank levels are estimates (marked "approx" or "assumed").
 - **Zone mapping:** which WASAC rationing area belongs to which zone is our own assumption. The team still needs to review `data/jica/area_to_zone_review.csv`.
 - **Leak locations:** all 94 WASAC leaks are in Kimironko sector, just outside the four JICA blocks. They set the burst mix (sizes, durations), not exact locations.
 - **Leak times:** WASAC report times are office logging times, not when the pipe broke.
