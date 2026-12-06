@@ -104,6 +104,7 @@ Plain-English summary: [`docs/results_summary.md`](docs/results_summary.md).
 | **WASAC** (Remera branch) | 4 weekly rationing schedules (who gets water on which day), and 94 leak records (location, pipe size, cause, time to repair) | Private, academic use only. **Never committed.** Only totals and medians appear in this repo. |
 | **JICA**, *Preparatory Survey on the Project for Improvement of Water Supply Services in North-Central Kigali* (Oct 2022) | Reservoir levels, block altitudes, pipe diameters, demand, design rules, meter locations, computed pressures and flows | The PDF stays local (`data/jica/raw/`, git-ignored). The extracted tables in `data/jica/` cite their page numbers. |
 | **JICA** KAIZEN brief note (July 2025) | Context on WASAC's NRW work | |
+| **BattLeDIM 2020** (KIOS, L-Town benchmark) | 2 years of 5-min SCADA data with 33 official leaks, cleaned and labelled as an external benchmark | Simulated, continuous supply: not Kigali. Raw files git-ignored; small tables and the data checks in [`data/battledim/`](data/battledim/README.md). |
 
 ---
 
@@ -127,6 +128,9 @@ open demo/web/index.html             # the demo, replay view (press S for the gu
 The big simulated readings and feature tables are not in Git, so on a fresh clone you run steps 1–4 once
 before the demo. Random seeds are fixed, so a rerun gives the same numbers.
 
+Optional, separate from steps 1–4: `.venv/bin/python data_prep/battledim.py --download-kios` rebuilds the BattLeDIM
+benchmark tables (raw files in `data/battledim/raw/`, see [`data/battledim/README.md`](data/battledim/README.md)).
+
 The `orchestrator/` folder holds the script we used to build Part 2 step by step. Each step was checked by
 automatic tests and a separate reviewer before moving on (`orchestrator/run.sh`, prompts in `PROMPTS.md`).
 
@@ -139,6 +143,7 @@ data_prep/        clean WASAC data, extract JICA tables, map areas to zones
 data/jica/        small JICA tables (+ raw/ PDF, git-ignored)
 data/wasac/       README only (the data itself is never committed)
 data/simulated/   small event/supply tables (big readings git-ignored)
+data/battledim/   BattLeDIM benchmark: events, sensors, splits, manifest (raw + big tables git-ignored)
 sim/              Kigali network (.inp), network checks, simulator + config
 features/         1-hour windows, labels, split leakage check
 ml/               train the 4 models, metrics, predict helper for the demo

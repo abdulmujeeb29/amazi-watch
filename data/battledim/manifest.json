@@ -1,0 +1,352 @@
+{
+  "_readme": "Written by data_prep/battledim.py. raw_files are checked on every run.",
+  "source": "battledim_kios",
+  "network_id": "L-TOWN_v2",
+  "dataset": "BattLeDIM 2020 (Vrachimis et al.), L-Town, 2018 historical + 2019 evaluation, 5-min SCADA. Simulated benchmark, continuous supply. Not Kigali, not WASAC.",
+  "kios_ground_truth": {
+    "repo": "https://github.com/KIOS-Research/BattLeDIM",
+    "commit": "ea81f544debb21587e09c32801ce605f8305720a",
+    "files": {
+      "kios/dataset_configuration.yalm": "https://raw.githubusercontent.com/KIOS-Research/BattLeDIM/ea81f544debb21587e09c32801ce605f8305720a/Dataset%20Generator/dataset_configuration.yalm",
+      "kios/L-TOWN_v2_Model.inp": "https://media.githubusercontent.com/media/KIOS-Research/BattLeDIM/ea81f544debb21587e09c32801ce605f8305720a/Dataset%20Generator/L-TOWN_v2_Model.inp"
+    },
+    "license": "EUPL v1.2"
+  },
+  "raw_files": {
+    "2018_SCADA_Pressures.csv": {
+      "sha256": "7782d890a7195699be94ddc01cba392da7ca285908afff619065a9616e04dcae",
+      "rows": 105120,
+      "start": "2018-01-01 00:00:00",
+      "end": "2018-12-31 23:55:00"
+    },
+    "2018_SCADA_Flows.csv": {
+      "sha256": "7f7e8625c9d92b083ee079a54cffb9ef803876de1e35017c1da0455968daf3ff",
+      "rows": 105120,
+      "start": "2018-01-01 00:00:00",
+      "end": "2018-12-31 23:55:00"
+    },
+    "2018_SCADA_Levels.csv": {
+      "sha256": "a1fc5f0229448a620b6220f4d079b3162a255b3070acdce448608fbfc760903c",
+      "rows": 105120,
+      "start": "2018-01-01 00:00:00",
+      "end": "2018-12-31 23:55:00"
+    },
+    "2018_SCADA_Demands.csv": {
+      "sha256": "713d9f03ff94128f44c7d8036a032cc1d7eebcbbc94fda9def2bbc3efc047dd5",
+      "rows": 105120,
+      "start": "2018-01-01 00:00:00",
+      "end": "2018-12-31 23:55:00"
+    },
+    "2019_SCADA_Pressures.csv": {
+      "sha256": "a4af6616059cc9b366bbab76d880b2c772df544970c6ff4d4a29a58704ce05b1",
+      "rows": 105120,
+      "start": "2019-01-01 00:00:00",
+      "end": "2019-12-31 23:55:00"
+    },
+    "2019_SCADA_Flows.csv": {
+      "sha256": "c709ea5ecc03197e1fe70cf4c2de7225f71015acb50a7445ed7765b5029f7f15",
+      "rows": 105120,
+      "start": "2019-01-01 00:00:00",
+      "end": "2019-12-31 23:55:00"
+    },
+    "2019_SCADA_Levels.csv": {
+      "sha256": "00624e97b72e63233beeccb48db528d43e59a87b116d0295d5c2a206ee0e75a8",
+      "rows": 105120,
+      "start": "2019-01-01 00:00:00",
+      "end": "2019-12-31 23:55:00"
+    },
+    "2019_SCADA_Demands.csv": {
+      "sha256": "004266aa039833b5ae0f37740487db4d90216d2ee947f14871c5d5d3f89b4151",
+      "rows": 105120,
+      "start": "2019-01-01 00:00:00",
+      "end": "2019-12-31 23:55:00"
+    },
+    "2018_Leakages.csv": {
+      "sha256": "e1abd9d549a18880d8ae704dc90c06c8a3d5aecbd2541fa091548ef392084ba6",
+      "rows": 105120,
+      "start": "2018-01-01 00:00:00",
+      "end": "2018-12-31 23:55:00"
+    },
+    "2019_Leakages.csv": {
+      "sha256": "ae3c008c8d944935a6b99fa9d1418a3f7c472758097bd20485826fffdb3065ad",
+      "rows": 105120,
+      "start": "2019-01-01 00:00:00",
+      "end": "2019-12-31 23:55:00"
+    },
+    "kios/dataset_configuration.yalm": {
+      "sha256": "d74c6f2693ef81152d4aa4b4bca1b651f173edf50f8d5f702226d55a0f358790"
+    },
+    "kios/L-TOWN_v2_Model.inp": {
+      "sha256": "1b9ba161e3aebe02a916876d60c2126ee76f75e9f0d23c9ec4dfffd59cc0c366"
+    }
+  },
+  "validation": {
+    "2018_SCADA_Pressures.csv": {
+      "rows": 105120,
+      "columns": 33,
+      "start": "2018-01-01 00:00:00",
+      "end": "2018-12-31 23:55:00",
+      "duplicate_timestamps": 0,
+      "missing_timestamps": 0,
+      "extra_timestamps": 0,
+      "non_numeric_values": 0,
+      "nan_values": 0,
+      "negative_values": 0,
+      "min": 25.67,
+      "max": 56.97,
+      "sensors_stuck_3h_or_more": {
+        "n215": 84
+      }
+    },
+    "2018_SCADA_Flows.csv": {
+      "rows": 105120,
+      "columns": 3,
+      "start": "2018-01-01 00:00:00",
+      "end": "2018-12-31 23:55:00",
+      "duplicate_timestamps": 0,
+      "missing_timestamps": 0,
+      "extra_timestamps": 0,
+      "non_numeric_values": 0,
+      "nan_values": 0,
+      "negative_values": 0,
+      "min": 0.0,
+      "max": 195.28,
+      "sensors_stuck_3h_or_more": {}
+    },
+    "2018_SCADA_Levels.csv": {
+      "rows": 105120,
+      "columns": 1,
+      "start": "2018-01-01 00:00:00",
+      "end": "2018-12-31 23:55:00",
+      "duplicate_timestamps": 0,
+      "missing_timestamps": 0,
+      "extra_timestamps": 0,
+      "non_numeric_values": 0,
+      "nan_values": 0,
+      "negative_values": 0,
+      "min": 1.95,
+      "max": 3.9,
+      "sensors_stuck_3h_or_more": {
+        "T1": 83
+      }
+    },
+    "2018_SCADA_Demands.csv": {
+      "rows": 105120,
+      "columns": 82,
+      "start": "2018-01-01 00:00:00",
+      "end": "2018-12-31 23:55:00",
+      "duplicate_timestamps": 0,
+      "missing_timestamps": 0,
+      "extra_timestamps": 0,
+      "non_numeric_values": 0,
+      "nan_values": 0,
+      "negative_values": 0,
+      "min": 0.0,
+      "max": 37795.88,
+      "sensors_stuck_3h_or_more": {}
+    },
+    "2019_SCADA_Pressures.csv": {
+      "rows": 105120,
+      "columns": 33,
+      "start": "2019-01-01 00:00:00",
+      "end": "2019-12-31 23:55:00",
+      "duplicate_timestamps": 0,
+      "missing_timestamps": 0,
+      "extra_timestamps": 0,
+      "non_numeric_values": 0,
+      "nan_values": 0,
+      "negative_values": 0,
+      "min": 25.72,
+      "max": 56.94,
+      "sensors_stuck_3h_or_more": {
+        "n215": 84
+      }
+    },
+    "2019_SCADA_Flows.csv": {
+      "rows": 105120,
+      "columns": 3,
+      "start": "2019-01-01 00:00:00",
+      "end": "2019-12-31 23:55:00",
+      "duplicate_timestamps": 0,
+      "missing_timestamps": 0,
+      "extra_timestamps": 0,
+      "non_numeric_values": 0,
+      "nan_values": 0,
+      "negative_values": 0,
+      "min": 0.0,
+      "max": 205.44,
+      "sensors_stuck_3h_or_more": {}
+    },
+    "2019_SCADA_Levels.csv": {
+      "rows": 105120,
+      "columns": 1,
+      "start": "2019-01-01 00:00:00",
+      "end": "2019-12-31 23:55:00",
+      "duplicate_timestamps": 0,
+      "missing_timestamps": 0,
+      "extra_timestamps": 0,
+      "non_numeric_values": 0,
+      "nan_values": 0,
+      "negative_values": 0,
+      "min": 2.09,
+      "max": 3.9,
+      "sensors_stuck_3h_or_more": {
+        "T1": 61
+      }
+    },
+    "2019_SCADA_Demands.csv": {
+      "rows": 105120,
+      "columns": 82,
+      "start": "2019-01-01 00:00:00",
+      "end": "2019-12-31 23:55:00",
+      "duplicate_timestamps": 0,
+      "missing_timestamps": 0,
+      "extra_timestamps": 0,
+      "non_numeric_values": 0,
+      "nan_values": 0,
+      "negative_values": 0,
+      "min": 0.0,
+      "max": 37795.88,
+      "sensors_stuck_3h_or_more": {}
+    },
+    "2018_Leakages.csv": {
+      "rows": 105120,
+      "columns": 14,
+      "start": "2018-01-01 00:00:00",
+      "end": "2018-12-31 23:55:00",
+      "duplicate_timestamps": 0,
+      "missing_timestamps": 0,
+      "extra_timestamps": 0,
+      "non_numeric_values": 0,
+      "nan_values": 0,
+      "negative_values": 0,
+      "min": 0.0,
+      "max": 35.38,
+      "sensors_stuck_3h_or_more": "not checked (leak flows are flat by design)"
+    },
+    "2019_Leakages.csv": {
+      "rows": 105120,
+      "columns": 14,
+      "start": "2019-01-01 00:00:00",
+      "end": "2019-12-31 23:55:00",
+      "duplicate_timestamps": 0,
+      "missing_timestamps": 0,
+      "extra_timestamps": 0,
+      "non_numeric_values": 0,
+      "nan_values": 0,
+      "negative_values": 0,
+      "min": 0.0,
+      "max": 28.39,
+      "sensors_stuck_3h_or_more": "not checked (leak flows are flat by design)"
+    }
+  },
+  "amr_demands_2019_equal_2018_share": 0.9856,
+  "leak_files": {
+    "2018": {
+      "columns_in_file": 14,
+      "leaks_active_in_year": 14,
+      "mapping": "header",
+      "column_to_pipe": {
+        "p31": "p31",
+        "p158": "p158",
+        "p183": "p183",
+        "p232": "p232",
+        "p257": "p257",
+        "p369": "p369",
+        "p427": "p427",
+        "p461": "p461",
+        "p538": "p538",
+        "p628": "p628",
+        "p654": "p654",
+        "p673": "p673",
+        "p810": "p810",
+        "p866": "p866"
+      },
+      "leaks_without_flow_series": []
+    },
+    "2019": {
+      "columns_in_file": 14,
+      "leaks_active_in_year": 23,
+      "mapping": "remapped (2018 header on 2019 data; first columns of the official file, in pipe order)",
+      "column_to_pipe": {
+        "p31": "p123",
+        "p158": "p142",
+        "p183": "p193",
+        "p232": "p257",
+        "p257": "p277",
+        "p369": "p280",
+        "p427": "p331",
+        "p461": "p426",
+        "p538": "p427",
+        "p628": "p455",
+        "p654": "p514",
+        "p673": "p523",
+        "p810": "p586",
+        "p866": "p653"
+      },
+      "leaks_without_flow_series": [
+        "p654",
+        "p680",
+        "p710",
+        "p721",
+        "p762",
+        "p800",
+        "p810",
+        "p827",
+        "p879"
+      ]
+    }
+  },
+  "areas": {
+    "method": "connected parts of the pipe graph after removing PUMP_1 and PRV-1/2/3",
+    "nodes": {
+      "source": 2,
+      "C": 93,
+      "A": 657,
+      "B": 31
+    }
+  },
+  "splits": {
+    "train": [
+      "2018-01-01",
+      "2018-09-01"
+    ],
+    "val": [
+      "2018-09-02",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2019-12-31"
+    ]
+  },
+  "split_counts": {
+    "train": {
+      "days": 244,
+      "onsets": 12
+    },
+    "val": {
+      "days": 121,
+      "onsets": 2
+    },
+    "test": {
+      "days": 365,
+      "onsets": 19
+    }
+  },
+  "events_spanning_splits": [
+    "p257",
+    "p427",
+    "p654",
+    "p810"
+  ],
+  "label_rule": "a leak counts in window [t, t+1h) if active >= 30 of 60 min; no leak-vs-none label (see README)",
+  "outputs": {
+    "events.csv": 33,
+    "sensors.csv": 119,
+    "days.csv": 730,
+    "observations.csv.gz": 25018560,
+    "leak_flows.csv.gz": 210240,
+    "hourly.csv.gz": 17520
+  }
+}

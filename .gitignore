@@ -47,3 +47,7 @@ demo/video/
 slides/node_modules/
 slides/preview.pdf
 slides/qa-*.jpg
+
+# BattLeDIM benchmark: raw files (177 MB, see data/battledim/README.md) and big generated tables
+data/battledim/raw/
+data/battledim/*.csv.gz

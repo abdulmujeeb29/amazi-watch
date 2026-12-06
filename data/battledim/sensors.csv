@@ -1,0 +1,120 @@
+sensor_id,signal_type,unit,element_id,element_type,area,in_scada,note
+n1,pressure,m,n1,junction,C,True,
+n4,pressure,m,n4,junction,C,True,
+n31,pressure,m,n31,junction,C,True,
+n54,pressure,m,n54,junction,A,True,
+n105,pressure,m,n105,junction,A,True,
+n114,pressure,m,n114,junction,A,True,
+n163,pressure,m,n163,junction,A,True,
+n188,pressure,m,n188,junction,A,True,
+n215,pressure,m,n215,junction,B,True,
+n229,pressure,m,n229,junction,A,True,
+n288,pressure,m,n288,junction,A,True,
+n296,pressure,m,n296,junction,A,True,
+n332,pressure,m,n332,junction,A,True,
+n342,pressure,m,n342,junction,A,True,
+n410,pressure,m,n410,junction,A,True,
+n415,pressure,m,n415,junction,A,True,
+n429,pressure,m,n429,junction,A,True,
+n458,pressure,m,n458,junction,A,True,
+n469,pressure,m,n469,junction,A,True,
+n495,pressure,m,n495,junction,A,True,
+n506,pressure,m,n506,junction,A,True,
+n516,pressure,m,n516,junction,A,True,
+n519,pressure,m,n519,junction,A,True,
+n549,pressure,m,n549,junction,A,True,
+n613,pressure,m,n613,junction,A,True,
+n636,pressure,m,n636,junction,A,True,
+n644,pressure,m,n644,junction,A,True,
+n679,pressure,m,n679,junction,A,True,
+n722,pressure,m,n722,junction,A,True,
+n726,pressure,m,n726,junction,A,True,
+n740,pressure,m,n740,junction,A,True,
+n752,pressure,m,n752,junction,A,True,
+n769,pressure,m,n769,junction,A,True,
+PUMP_1,flow,m3/h,PUMP_1,pump,A->C,True,
+p227,flow,m3/h,p227,pipe,source,True,network inflow from reservoirs
+p235,flow,m3/h,p235,pipe,source,True,network inflow from reservoirs
+T1,level,m,T1,tank,C,True,
+n1,demand,L/h,n1,junction,C,False,AMR consumer meter
+n2,demand,L/h,n2,junction,C,False,AMR consumer meter
+n3,demand,L/h,n3,junction,C,False,AMR consumer meter
+n4,demand,L/h,n4,junction,C,False,AMR consumer meter
+n6,demand,L/h,n6,junction,C,False,AMR consumer meter
+n7,demand,L/h,n7,junction,C,False,AMR consumer meter
+n8,demand,L/h,n8,junction,C,False,AMR consumer meter
+n9,demand,L/h,n9,junction,C,False,AMR consumer meter
+n10,demand,L/h,n10,junction,C,False,AMR consumer meter
+n11,demand,L/h,n11,junction,C,False,AMR consumer meter
+n13,demand,L/h,n13,junction,C,False,AMR consumer meter
+n16,demand,L/h,n16,junction,C,False,AMR consumer meter
+n17,demand,L/h,n17,junction,C,False,AMR consumer meter
+n18,demand,L/h,n18,junction,C,False,AMR consumer meter
+n19,demand,L/h,n19,junction,C,False,AMR consumer meter
+n20,demand,L/h,n20,junction,C,False,AMR consumer meter
+n21,demand,L/h,n21,junction,C,False,AMR consumer meter
+n22,demand,L/h,n22,junction,C,False,AMR consumer meter
+n23,demand,L/h,n23,junction,C,False,AMR consumer meter
+n24,demand,L/h,n24,junction,C,False,AMR consumer meter
+n25,demand,L/h,n25,junction,C,False,AMR consumer meter
+n26,demand,L/h,n26,junction,C,False,AMR consumer meter
+n27,demand,L/h,n27,junction,C,False,AMR consumer meter
+n28,demand,L/h,n28,junction,C,False,AMR consumer meter
+n29,demand,L/h,n29,junction,C,False,AMR consumer meter
+n30,demand,L/h,n30,junction,C,False,AMR consumer meter
+n31,demand,L/h,n31,junction,C,False,AMR consumer meter
+n32,demand,L/h,n32,junction,C,False,AMR consumer meter
+n33,demand,L/h,n33,junction,C,False,AMR consumer meter
+n34,demand,L/h,n34,junction,C,False,AMR consumer meter
+n35,demand,L/h,n35,junction,C,False,AMR consumer meter
+n36,demand,L/h,n36,junction,C,False,AMR consumer meter
+n39,demand,L/h,n39,junction,C,False,AMR consumer meter
+n40,demand,L/h,n40,junction,C,False,AMR consumer meter
+n41,demand,L/h,n41,junction,C,False,AMR consumer meter
+n42,demand,L/h,n42,junction,C,False,AMR consumer meter
+n43,demand,L/h,n43,junction,C,False,AMR consumer meter
+n44,demand,L/h,n44,junction,C,False,AMR consumer meter
+n45,demand,L/h,n45,junction,C,False,AMR consumer meter
+n343,demand,L/h,n343,junction,C,False,AMR consumer meter
+n344,demand,L/h,n344,junction,C,False,AMR consumer meter
+n345,demand,L/h,n345,junction,C,False,AMR consumer meter
+n346,demand,L/h,n346,junction,C,False,AMR consumer meter
+n347,demand,L/h,n347,junction,C,False,AMR consumer meter
+n349,demand,L/h,n349,junction,C,False,AMR consumer meter
+n350,demand,L/h,n350,junction,C,False,AMR consumer meter
+n351,demand,L/h,n351,junction,C,False,AMR consumer meter
+n352,demand,L/h,n352,junction,C,False,AMR consumer meter
+n353,demand,L/h,n353,junction,C,False,AMR consumer meter
+n354,demand,L/h,n354,junction,C,False,AMR consumer meter
+n355,demand,L/h,n355,junction,C,False,AMR consumer meter
+n356,demand,L/h,n356,junction,C,False,AMR consumer meter
+n357,demand,L/h,n357,junction,C,False,AMR consumer meter
+n358,demand,L/h,n358,junction,C,False,AMR consumer meter
+n360,demand,L/h,n360,junction,C,False,AMR consumer meter
+n361,demand,L/h,n361,junction,C,False,AMR consumer meter
+n362,demand,L/h,n362,junction,C,False,AMR consumer meter
+n364,demand,L/h,n364,junction,C,False,AMR consumer meter
+n365,demand,L/h,n365,junction,C,False,AMR consumer meter
+n366,demand,L/h,n366,junction,C,False,AMR consumer meter
+n367,demand,L/h,n367,junction,C,False,AMR consumer meter
+n368,demand,L/h,n368,junction,C,False,AMR consumer meter
+n369,demand,L/h,n369,junction,C,False,AMR consumer meter
+n370,demand,L/h,n370,junction,C,False,AMR consumer meter
+n371,demand,L/h,n371,junction,C,False,AMR consumer meter
+n372,demand,L/h,n372,junction,C,False,AMR consumer meter
+n373,demand,L/h,n373,junction,C,False,AMR consumer meter
+n374,demand,L/h,n374,junction,C,False,AMR consumer meter
+n375,demand,L/h,n375,junction,C,False,AMR consumer meter
+n376,demand,L/h,n376,junction,C,False,AMR consumer meter
+n377,demand,L/h,n377,junction,C,False,AMR consumer meter
+n378,demand,L/h,n378,junction,C,False,AMR consumer meter
+n379,demand,L/h,n379,junction,C,False,AMR consumer meter
+n381,demand,L/h,n381,junction,C,False,AMR consumer meter
+n382,demand,L/h,n382,junction,C,False,AMR consumer meter
+n383,demand,L/h,n383,junction,C,False,AMR consumer meter
+n384,demand,L/h,n384,junction,C,False,AMR consumer meter
+n385,demand,L/h,n385,junction,C,False,AMR consumer meter
+n386,demand,L/h,n386,junction,C,False,AMR consumer meter
+n387,demand,L/h,n387,junction,C,False,AMR consumer meter
+n388,demand,L/h,n388,junction,C,False,AMR consumer meter
+n389,demand,L/h,n389,junction,C,False,AMR consumer meter
